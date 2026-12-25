@@ -1,12 +1,33 @@
 # StudyTrack — Development Starter Kit
 
-**Phiên bản:** 0.2 · Owner đã duyệt thiết kế và giao Phase 1 · 2026-12-25
+**Phiên bản:** 0.2 · Nền tảng Phase 1 · 2026-12-25
 
 StudyTrack là ứng dụng web quản lý hoạt động học tập cá nhân cho sinh viên. Đây là nhánh web độc lập, rút gọn từ các ý tưởng nghiệp vụ của SmartStudyPlanner, không phải port desktop và không phải dịch vụ tạo e-portfolio. Nhà tài trợ đã có công cụ e-portfolio, do đó sản phẩm tập trung vào giá trị sử dụng hàng ngày.
 
 ## Quyết định phát hành đầu
 
 Giao diện tiếng Việt. Đăng nhập email/password dành cho tài khoản demo tạo trước. Hoãn Notes và khôi phục mật khẩu. Quyết định và bước duyệt tiếp theo nằm trong SDD D-06–D-09.
+
+## Chạy local
+
+Dùng Node.js 24.x và npm 11.x. Phiên bản dùng để kiểm tra Phase 1 là Node `24.14.1` và npm `11.11.0`.
+
+```sh
+npm ci
+npm run dev
+```
+
+Mở [localhost:3000](http://localhost:3000). Trang `/login` thông báo trạng thái tài khoản demo trong Phase 1. Có thể chạy web và build mà không cần tài khoản hoặc biến môi trường. Khi Phase 2 được duyệt, dùng `.env.example` làm mẫu cho `.env.local` và lấy URL cùng publishable key từ Supabase được phê duyệt.
+
+```sh
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run start
+```
+
+`typecheck` tạo kiểu route trước khi chạy TypeScript. `npm test` chạy unit test cho cấu hình Supabase. ESLint dùng trực tiếp rule Next.js và TypeScript để giữ tương thích với ESLint 10. `clsx` và `tailwind-merge` hỗ trợ gộp class cho component shadcn/ui.
 
 ## Bản đồ tài liệu
 
@@ -28,7 +49,7 @@ Next.js App Router + React + TypeScript, Tailwind CSS + shadcn/ui, Supabase Post
 Bắt buộc: Auth, semester/course CRUD, assignment CRUD, lịch tuần, dashboard deadline/risk/progress/workload.
 Đã hoãn: Notes và khôi phục mật khẩu. Landing tối giản là phạm vi thiết kế hiện tại.
 
-Chi phí mục tiêu: 0 USD nếu điều kiện sử dụng và hạn mức free tier đáp ứng. Chưa có tài khoản/dịch vụ được cấu hình, chưa có URL deploy. Hướng dẫn setup cụ thể, lệnh scripts và URL sẽ được cập nhật sau Phase 1 và Phase 6 từ những gì đã thực sự kiểm chứng.
+Mục tiêu chi phí là 0 USD trong hạn mức và điều kiện sử dụng free tier. Phase 6 sẽ ghi thông tin về môi trường deploy và URL sau khi owner duyệt và xác minh.
 
 ## Trạng thái tài liệu
 
