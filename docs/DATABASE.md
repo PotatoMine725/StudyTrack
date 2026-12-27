@@ -1,5 +1,6 @@
-# PostgreSQL Design — v0.1 (PROPOSED)
-Logical schema contract only. SQL/CLI migrations are a Phase 2 deliverable, not included here. Refer to P-02, P-03, P-04 in SDD; do not assume these are approved before review.
+# PostgreSQL Schema — v0.3
+
+Phase 2 implements P-02, P-03 and P-04 in [20261227150237_studytrack_schema.sql](../supabase/migrations/20261227150237_studytrack_schema.sql). The migration creates the five release tables, indexes, grants, owner policies, update timestamp triggers, and semester workflow functions in one transaction.
 
 ## 1. Model
 ```mermaid
@@ -125,7 +126,7 @@ All policies TO authenticated with verified JWT-sub auth.uid(); auth.uid() null 
 Index owner_id and composite relation keys. Prefer index patterns: courses(owner_id,semester_id), assignments(owner_id,course_id,deadline), class_schedules(owner_id,course_id,day_of_week), notes(owner_id,course_id,assignment_id). Unique(owner_id,id) indexes support FKs; avoid redundant indexes until review. Dashboard queries by course scope and deadline; profile PK already indexed.
 
 ## 6. Migrations and validation gates
-Proposed migration ordering: base profile/semesters → courses → assignments/schedules → optional notes → constraints/indexes/RLS/grants (prefer RLS enabled in same transaction as table creation) → optional invoker RPC functions → typed client generation. SQL tests in isolated Supabase local database, migrations on clean DB and on existing synthetic records; no hosted reset. Seed two synthetic Auth users through authorized test fixture; never insert plaintext auth password or real credentials into business tables.
+In the isolated local project, start the stack or apply pending migrations with `npx supabase db push`. `npx supabase db reset --no-seed` verifies clean application on the disposable test database. Refresh `lib/supabase/database.types.ts` with `npx supabase gen types --schema public` after schema changes. The integration harness creates transient Auth users and obtains real user JWTs through password sign-in. Fixture setup and cleanup are local only. Passwords are held in memory during the tests.
 
 Test with normal authenticated/anon roles and real user contexts, not only postgres/admin:
 1. A CRUD own row at each level; B cannot select/update/delete A rows. Unauthorized update/delete may return zero rows, verify A unchanged.
@@ -137,4 +138,4 @@ Test with normal authenticated/anon roles and real user contexts, not only postg
 7. Confirm standard user cannot call privileged undeclared functions or mutate protected PK/owner where explicitly locked.
 8. Confirm RLS enabled and required grants on all deployed exposed tables; migration drift reported. Do not treat UI-only tests as RLS proof.
 
-No executable SQL has been produced; Phase 0 review must validate exact constraint/privilege strategy and transaction behavior before migrations are authorized.
+Run `npm run test:integration` for the Data API and catalog checks. Before any authorized account deletion, remove class schedules and assignments, then courses, semesters, and profile in one transaction scoped to that owner. Delete the Auth identity only after the transaction commits. The tracked migration targets PostgreSQL 17 locally. Phase 6 must confirm the hosted version and apply the reviewed migration to the approved project.
