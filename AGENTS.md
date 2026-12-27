@@ -29,6 +29,10 @@ Deliver a small, secure, deployable academic planner for a short university comp
    - deviations/limitations, unresolved risks, manual verification;
    - next phase prerequisites and questions for owner.
 
+## Git conventions
+- Use `<type>/<branch-name>` for working branch names and commit subjects, such as `feat/semester-crud` or `fix/login-redirect`. Use `chore` for maintenance changes.
+- Start working branches from `develop` and set `develop` as the base branch for pull requests.
+
 ## Quality gates
 - Phase 0: approved review and decisions.
 - Phase 1 defines reproducible package scripts (expected: lint, typecheck, test, build), package manager and lockfile; do not imply scripts exist before setup.
