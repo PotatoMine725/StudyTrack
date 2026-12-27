@@ -79,6 +79,8 @@ Use one fixed IANA zone and server-supplied reference instant for risk, recurren
 - D-06 selects demo-only email/password. The owner creates two synthetic demo identities in the approved environment and distributes credentials privately if judging requires access.
 - Disable public signup and anonymous sign-in in each target's Auth settings. Exclude signup and recovery screens and email callbacks under D-06 and D-08. A future public release would need a new decision and verified delivery for its approved auth flows.
 - Configure the production Site URL as the approved HTTPS origin. Use safe internal post-sign-in navigation. Test session expiry and logout.
+- Phase 2 uses Server Actions at `/login` and `/settings`, a protected `/dashboard` entry, and Next.js `proxy.ts` for cookie refresh and private cache headers. Server reads and mutations verify identity with `getUser()`. The request-scoped session cookie is HTTP-only, SameSite Lax, and Secure in production mode. Add later protected routes to the proxy matcher when they are implemented.
+- The first verified profile read creates the row if absent. User metadata supplies the initial display name only. A conflict preserves the existing name. All profile writes run with the student's JWT and derive the row ID from verified Auth.
 
 ## 6. Deployment/free-tier plan
 

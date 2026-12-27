@@ -7,7 +7,7 @@ Estimate ~5–6 focused working days, single developer, not a guarantee; actual 
 |---|---:|---|---|---|
 | 0 — Review | 0.5 day | Starter docs | design review and decision ledger | Approved under D-06–D-09 |
 | 1 — Foundation | 0.5 day | 0 | scaffold, UI shell, Supabase client config, test scripts, README | lint/typecheck/test/build green |
-| 2 — Persistence/auth | 1 day | 1 | migration, constraints, RLS, auth/profile/session, fixtures | AC-01–03, AC-12–14; two-user direct API |
+| 2 — Persistence/auth | 1 day | 1 | tracked migration, local Supabase, demo auth, session/profile, fixtures | AC-01–03, AC-12–14; `npm run test:integration` and `npm run test:e2e` |
 | 3 — Academic CRUD | 1 day | 2 | semesters, courses, assignments | AC-04–07, AC-11, AC-15 |
 | 4 — Calendar/dashboard | 1 day | 3 | schedule CRUD, week view, deterministic calculations | AC-08–10, AC-16 |
 | 5 — Polish | 0.5 day | 4 | mobile, errors, UX, dashboard timing | AC-17/19; AC-18 N/A under D-08 |

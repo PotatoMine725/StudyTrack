@@ -1,33 +1,47 @@
 # StudyTrack — Development Starter Kit
 
-**Phiên bản:** 0.2 · Nền tảng Phase 1 · 2026-12-25
+**Phiên bản:** 0.3 · Cơ sở dữ liệu và đăng nhập demo · Phase 2
 
 StudyTrack là ứng dụng web quản lý hoạt động học tập cá nhân cho sinh viên. Đây là nhánh web độc lập, rút gọn từ các ý tưởng nghiệp vụ của SmartStudyPlanner, không phải port desktop và không phải dịch vụ tạo e-portfolio. Nhà tài trợ đã có công cụ e-portfolio, do đó sản phẩm tập trung vào giá trị sử dụng hàng ngày.
 
 ## Quyết định phát hành đầu
 
-Giao diện tiếng Việt. Đăng nhập email/password dành cho tài khoản demo tạo trước. Hoãn Notes và khôi phục mật khẩu. Quyết định và bước duyệt tiếp theo nằm trong SDD D-06–D-09.
+Giao diện tiếng Việt. Đăng nhập email/password dành cho tài khoản demo tạo trước. Hoãn Notes và khôi phục mật khẩu. Quyết định và phạm vi được duyệt nằm trong SDD D-06–D-10.
 
 ## Chạy local
 
-Dùng Node.js 24.x và npm 11.x. Phiên bản dùng để kiểm tra Phase 1 là Node `24.14.1` và npm `11.11.0`.
+Dùng Node.js 24.x, npm 11.x và Docker đang chạy. Supabase CLI được khóa ở `3.8.0` trong `package-lock.json`.
 
-```sh
+```powershell
 npm ci
+$null = npx supabase start --output json
+$localSupabase = npx supabase status --output json | ConvertFrom-Json
+if (-not (Test-Path .env.local)) {
+  @(
+    "NEXT_PUBLIC_SUPABASE_URL=$($localSupabase.API_URL)"
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$($localSupabase.PUBLISHABLE_KEY)"
+  ) | Set-Content -Encoding utf8 .env.local
+}
 npm run dev
 ```
 
-Mở [localhost:3000](http://localhost:3000). Trang `/login` thông báo trạng thái tài khoản demo trong Phase 1. Có thể chạy web và build mà không cần tài khoản hoặc biến môi trường. Khi Phase 2 được duyệt, dùng `.env.example` làm mẫu cho `.env.local` và lấy URL cùng publishable key từ Supabase được phê duyệt.
+Mở [Studio local](http://127.0.0.1:54423), vào **Authentication → Users → Add user → Create new user** và tạo tài khoản demo với email giả, mật khẩu tối thiểu 12 ký tự và bật tự xác nhận email. Tại [StudyTrack](http://127.0.0.1:3000/login), đăng nhập để mở `/dashboard`. Sửa tên hiển thị ở `/settings`.
+
+API local dùng cổng `54421`, PostgreSQL dùng `54422`. Docker CLI có thể công bố các cổng này và Studio trên mọi giao diện mạng. Dùng stack với dữ liệu giả trên máy và mạng tin cậy. Dừng bằng `npx supabase stop --project-id studytrack` khi xong. Lệnh giữ volume local.
+
+## Kiểm thử
 
 ```sh
 npm run lint
 npm run typecheck
 npm test
+npm run test:integration
 npm run build
-npm run start
 ```
 
-`typecheck` tạo kiểu route trước khi chạy TypeScript. `npm test` chạy unit test cho cấu hình Supabase. ESLint dùng trực tiếp rule Next.js và TypeScript để giữ tương thích với ESLint 10. `clsx` và `tailwind-merge` hỗ trợ gộp class cho component shadcn/ui.
+Với stack local đang chạy, dùng `npx playwright install chromium` rồi `npm run test:e2e`. Trên Windows có thể đặt `$env:STUDYTRACK_E2E_CHANNEL = 'msedge'` để dùng Edge đã cài. E2E tự chạy production build trên cổng `3219`. Test tích hợp và E2E tạo tài khoản giả tạm thời, dùng role thông thường để kiểm tra truy cập và xóa fixture sau mỗi bộ test. Publishable key là khóa duy nhất dùng trong app.
+
+`npx supabase start` áp dụng migration khi tạo stack lần đầu. Dùng `npx supabase db push` để áp dụng migration mới lên stack local đã có. `npx supabase db reset --no-seed` xóa dữ liệu và dựng lại **chỉ trên stack local dùng riêng cho kiểm thử**. Chi tiết migration và sinh type nằm trong [DATABASE.md](docs/DATABASE.md).
 
 ## Bản đồ tài liệu
 

@@ -30,7 +30,17 @@
     @apply min-h-dvh bg-background font-sans text-foreground antialiased;
   }
 
-  a:focus-visible {
+  :is(a, button, input):focus-visible {
     @apply outline-2 outline-offset-4 outline-ring;
+  }
+}
+
+@layer components {
+  .form-input {
+    @apply min-h-11 w-full rounded-md border border-muted-foreground bg-card px-3 font-normal;
+  }
+
+  .form-button {
+    @apply min-h-11 cursor-pointer rounded-lg bg-primary px-4 font-semibold text-primary-foreground hover:bg-primary/90 disabled:cursor-wait disabled:opacity-70;
   }
 }

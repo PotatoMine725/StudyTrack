@@ -2,20 +2,22 @@ import "server-only";
 
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
-import { parseSupabaseConfig } from "./config";
+import { authCookieOptions } from "./auth-cookies";
+import { getSupabaseConfig } from "./config";
+import type { Database } from "./database.types";
 
-// Use in Route Handlers and Server Actions where Next.js permits cookie writes.
-export async function createSupabaseServerClient() {
-  const { url, publishableKey } = parseSupabaseConfig(
-    process.env.NEXT_PUBLIC_SUPABASE_URL,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
-  );
+export async function createSupabaseServerClient(cookieAccess: "read" | "write" = "read") {
+  const { url, publishableKey } = getSupabaseConfig();
   const cookieStore = await cookies();
 
-  return createServerClient(url, publishableKey, {
+  return createServerClient<Database>(url, publishableKey, {
+    cookieOptions: authCookieOptions,
+    global: { fetch: (input, init) => fetch(input, { ...init, cache: "no-store" }) },
     cookies: {
       getAll: () => cookieStore.getAll(),
       setAll: (cookiesToSet) => {
+        // Proxy refreshes the cookies before a Server Component reads them.
+        if (cookieAccess === "read") return;
         for (const { name, value, options } of cookiesToSet) {
           cookieStore.set(name, value, options);
         }

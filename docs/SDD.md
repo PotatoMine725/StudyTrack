@@ -1,5 +1,5 @@
 # StudyTrack — Preliminary Software Design Document
-**Version:** 0.2 · **Status:** Phase 0 approved, Phase 1 authorized · **Date:** 2026-12-25
+**Version:** 0.3 · **Status:** Phase 2 authorized
 
 ## 1. Context and objectives
 Sinh viên thường quản lý lịch học, bài tập và hạn nộp ở LMS, chat, ghi chú và lịch cá nhân rời rạc. StudyTrack gom các dữ liệu do người dùng tự nhập vào một dashboard nhằm:
@@ -34,7 +34,7 @@ Out of scope: AI/ML, automatic study scheduling, estimated-hour optimization, no
 - Next.js server components render private reads; Server Actions mutate; Route Handlers only for auth callback or genuine endpoint needs. User-scoped Supabase server client with verified auth cookie, never admin key.
 - Database relations: profiles → semesters → courses → assignments/class_schedules/notes; notes có thể liên kết assignment cùng course. Direct owner identifiers + composite foreign keys proposed for independent RLS and structural isolation.
 - Dashboard derived at read time, no scheduled jobs or aggregate tables. All local calendar/day logic uses Asia/Ho_Chi_Minh provisionally; absolute deadlines stored as timestamptz.
-- See linked documents for precise behavior. No application implementation included.
+- See DATABASE and ARCHITECTURE for the Phase 2 schema and request flow.
 
 ## 4. Decision ledger
 
@@ -50,6 +50,7 @@ Out of scope: AI/ML, automatic study scheduling, estimated-hour optimization, no
 | D-07 | Giao diện tiếng Việt. |
 | D-08 | Hoãn Notes và khôi phục mật khẩu. AC-18 và nhánh recovery của AC-03 là N/A cho bản phát hành này. |
 | D-09 | Owner duyệt review và cho phép Phase 1 foundation, bao gồm khởi tạo Git local. Các phase sau cần ủy quyền riêng. |
+| D-10 | Owner duyệt Phase 2: Supabase local, migrations, demo-only auth và kiểm thử RLS với hai tài khoản. |
 
 ### BASELINE — thiết kế sau review
 | ID | Decision | Rationale |

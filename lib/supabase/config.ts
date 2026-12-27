@@ -14,3 +14,7 @@ export function parseSupabaseConfig(url: string | undefined, publishableKey: str
 
   return config.data;
 }
+
+export function getSupabaseConfig() {
+  return parseSupabaseConfig(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
+}
