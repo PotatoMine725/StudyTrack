@@ -8,8 +8,8 @@ Estimate ~5–6 focused working days, single developer, not a guarantee; actual 
 | 0 — Review | 0.5 day | Starter docs | design review and decision ledger | Approved under D-06–D-09 |
 | 1 — Foundation | 0.5 day | 0 | scaffold, UI shell, Supabase client config, test scripts, README | lint/typecheck/test/build green |
 | 2 — Persistence/auth | 1 day | 1 | tracked migration, local Supabase, demo auth, session/profile, fixtures | AC-01–03, AC-12–14; `npm run test:integration` and `npm run test:e2e` |
-| 3 — Academic CRUD | 1 day | 2 | semesters, courses, assignments | AC-04–07, AC-11, AC-15 |
-| 4 — Calendar/dashboard | 1 day | 3 | schedule CRUD, week view, deterministic calculations | AC-08–10, AC-16 |
+| 3 — Academic CRUD | 1 day | 2 | semesters, courses, assignments | AC-04–06, AC-11, AC-15 |
+| 4 — Calendar/dashboard | 1 day | 3 | schedule CRUD, week view, deterministic calculations | AC-07–10, AC-16 |
 | 5 — Polish | 0.5 day | 4 | mobile, errors, UX, dashboard timing | AC-17/19; AC-18 N/A under D-08 |
 | 6 — Release | 1 day | 2–5 | full tests, authorized deploy, smoke/demo | AC-20–23, owner sign-off |
 Total approximate 5.5 days. No fake estimates for actual waiting/hosting.
@@ -43,6 +43,7 @@ Total approximate 5.5 days. No fake estimates for actual waiting/hosting.
 
 ## Phase 4: Calendar and dashboard
 - Add schedules CRUD and recurrence for selected week/semester.
+- Verify AC-07 with the risk calculation tests in this phase.
 - Implement pure risk/time/progress/workload rules test-first using fixed clock.
 - Connect dashboard derived counts/lists and weekly calendar; invalidate data after mutations. Test exact boundaries and timezone independence.
 - No recommendation engine, notification scheduling, or external calendar integration.

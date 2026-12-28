@@ -28,12 +28,15 @@ Guests can see the landing and login. Signed-in students can see their private d
 - Semester dates are local calendar dates. Credits optional (null) or non-negative integer 0–30 proposed. No requirement for unique names/codes; IDs authoritative.
 - Edit date range changes recurring class occurrences but does not truncate existing assignments. Assignment deadlines may fall outside semester dates; still visible when dated in the chosen week.
 - Assignment title required, trim nonempty. Priority: LOW/MEDIUM/HIGH, default MEDIUM. Status: TODO/IN_PROGRESS/COMPLETED, default TODO. Explicit user transition between any statuses, including reopen. No automatic status change for overdue.
+- The quick reopen action sets status to TODO. The edit form allows each explicit status transition.
 - Deadline optional. New past deadlines allowed (e.g. imported/manual history); overdue calculated not stored. Sorting asc deadline, null last; tie by id. No auto scheduling.
 
 ### Deadline and time
 User UI and all reporting time zone: Asia/Ho_Chi_Minh (UTC+07:00 for current dates, use IANA zone data; device timezone must not change business results). User enters local date/time; convert to UTC instant for persistence; display local date/time. Class times are local wall time, not instants; date-only fields remain ISO dates. No timezone settings in MVP.
 
 Accept finite four-digit CE dates and deadlines the UI can round-trip. Use millisecond precision for deadline comparisons. A class slot may begin at 00:00 and must end within the same local date, before 24:00.
+
+If a historical timezone change repeats a local deadline time, new deadline entry uses its earlier instant. Editing other fields preserves the stored deadline. Entry rejects local times skipped by a timezone change.
 
 Capture one reference instant now per dashboard calculation; define remaining = deadline - now in absolute time. Order of evaluation:
 | Condition | Indicator |
