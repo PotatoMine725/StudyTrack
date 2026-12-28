@@ -30,14 +30,14 @@
     @apply min-h-dvh bg-background font-sans text-foreground antialiased;
   }
 
-  :is(a, button, input):focus-visible {
+  :is(a, button, input, select, textarea):focus-visible {
     @apply outline-2 outline-offset-4 outline-ring;
   }
 }
 
 @layer components {
   .form-input {
-    @apply min-h-11 w-full rounded-md border border-muted-foreground bg-card px-3 font-normal;
+    @apply min-h-11 min-w-0 w-full rounded-md border border-muted-foreground bg-card px-3 font-normal;
   }
 
   .form-button {

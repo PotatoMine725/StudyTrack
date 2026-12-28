@@ -81,6 +81,8 @@ Use one fixed IANA zone and server-supplied reference instant for risk, recurren
 - Configure the production Site URL as the approved HTTPS origin. Use safe internal post-sign-in navigation. Test session expiry and logout.
 - Phase 2 uses Server Actions at `/login` and `/settings`, a protected `/dashboard` entry, and Next.js `proxy.ts` for cookie refresh and private cache headers. Server reads and mutations verify identity with `getUser()`. The request-scoped session cookie is HTTP-only, SameSite Lax, and Secure in production mode. Add later protected routes to the proxy matcher when they are implemented.
 - The first verified profile read creates the row if absent. User metadata supplies the initial display name only. A conflict preserves the existing name. All profile writes run with the student's JWT and derive the row ID from verified Auth.
+- Phase 3 adds proxy matching and server verification for `/semesters`, `/courses`, `/assignments`, and their detail routes. The semester create action also ensures the verified student's profile exists before calling the existing RPC.
+- Course and assignment lists use the persisted active semester. Owner-scoped detail routes can show a record from another semester. Create forms use the semester shown when the form was rendered and validate the parent again on submission.
 
 ## 6. Deployment/free-tier plan
 

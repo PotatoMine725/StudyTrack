@@ -1,6 +1,6 @@
 # StudyTrack — Development Starter Kit
 
-**Phiên bản:** 0.3 · Cơ sở dữ liệu và đăng nhập demo · Phase 2
+**Phiên bản:** 0.4 · Quản lý học kỳ, môn học và bài tập · Phase 3
 
 StudyTrack là ứng dụng web quản lý hoạt động học tập cá nhân cho sinh viên. Đây là nhánh web độc lập, rút gọn từ các ý tưởng nghiệp vụ của SmartStudyPlanner, không phải port desktop và không phải dịch vụ tạo e-portfolio. Nhà tài trợ đã có công cụ e-portfolio, do đó sản phẩm tập trung vào giá trị sử dụng hàng ngày.
 
@@ -27,6 +27,10 @@ npm run dev
 
 Mở [Studio local](http://127.0.0.1:54423), vào **Authentication → Users → Add user → Create new user** và tạo tài khoản demo với email giả, mật khẩu tối thiểu 12 ký tự và bật tự xác nhận email. Tại [StudyTrack](http://127.0.0.1:3000/login), đăng nhập để mở `/dashboard`. Sửa tên hiển thị ở `/settings`.
 
+- Tạo học kỳ tại `/semesters`. Học kỳ đầu tiên tự được chọn. Mở một học kỳ khác để chọn làm học kỳ hiện hành.
+- `/courses` và `/assignments` hiển thị dữ liệu của học kỳ hiện hành. Mở từng mục để sửa hoặc xóa. Muốn xóa học kỳ hoặc môn học, hãy xóa các mục phụ thuộc trước.
+- Có thể lọc bài tập theo môn và trạng thái. Hạn nộp dùng giờ Việt Nam. Bài chưa có hạn xếp cuối danh sách. Mở lại bài đã hoàn thành đưa bài về **Cần làm**.
+
 API local dùng cổng `54421`, PostgreSQL dùng `54422`. Docker CLI có thể công bố các cổng này và Studio trên mọi giao diện mạng. Dùng stack với dữ liệu giả trên máy và mạng tin cậy. Dừng bằng `npx supabase stop --project-id studytrack` khi xong. Lệnh giữ volume local.
 
 ## Kiểm thử
@@ -40,6 +44,8 @@ npm run build
 ```
 
 Với stack local đang chạy, dùng `npx playwright install chromium` rồi `npm run test:e2e`. Trên Windows có thể đặt `$env:STUDYTRACK_E2E_CHANNEL = 'msedge'` để dùng Edge đã cài. E2E tự chạy production build trên cổng `3219`. Test tích hợp và E2E tạo tài khoản giả tạm thời, dùng role thông thường để kiểm tra truy cập và xóa fixture sau mỗi bộ test. Publishable key là khóa duy nhất dùng trong app.
+
+Các ca Phase 3 kiểm tra AC-04–06, AC-11 và AC-15. Bộ tích hợp chạy lại AC-12–14. E2E đặt múi giờ trình duyệt khác Việt Nam để kiểm tra hiển thị hạn nộp.
 
 `npx supabase start` áp dụng migration khi tạo stack lần đầu. Dùng `npx supabase db push` để áp dụng migration mới lên stack local đã có. `npx supabase db reset --no-seed` xóa dữ liệu và dựng lại **chỉ trên stack local dùng riêng cho kiểm thử**. Chi tiết migration và sinh type nằm trong [DATABASE.md](docs/DATABASE.md).
 

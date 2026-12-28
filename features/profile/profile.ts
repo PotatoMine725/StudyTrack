@@ -4,7 +4,10 @@ import { requireStudent } from "@/lib/auth/student";
 import { initialDisplayName } from "./name";
 
 export async function loadOwnProfile() {
-  const { supabase, user } = await requireStudent();
+  return ensureOwnProfile(await requireStudent());
+}
+
+export async function ensureOwnProfile({ supabase, user }: Awaited<ReturnType<typeof requireStudent>>) {
   const readProfile = () => supabase.from("profiles").select("full_name").eq("id", user.id);
 
   const existing = await readProfile().maybeSingle();
