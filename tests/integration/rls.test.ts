@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { deadlineInput, parseDeadline } from "../../lib/time/academic-time";
 import { getLocalSupabase, localSql } from "../support/local-supabase";
 
 type Local = ReturnType<typeof getLocalSupabase>;
@@ -229,5 +230,16 @@ describe("isolated Supabase Data API", () => {
       and has_function_privilege('authenticated', p.oid, 'EXECUTE')
       and not has_function_privilege('anon', p.oid, 'EXECUTE');`)).toBe("2");
     expect(localSql("select to_regclass('public.notes') is null;")).toBe("t");
+  });
+
+  it("round-trips the full four-digit local deadline range through PostgreSQL and the Data API", async () => {
+    for (const localDeadline of ["0001-01-01T00:00:00.000", "2026-12-25T00:00:00.123", "9999-12-31T23:59:59.999"]) {
+      const deadline = parseDeadline(localDeadline);
+      expect(deadline).not.toBeNull();
+      const row = result(await a.client.from("assignments").insert({
+        ...academic.assignments.aPayload, owner_id: a.id, deadline,
+      }).select("deadline").single());
+      expect(deadlineInput(row.deadline)).toBe(localDeadline);
+    }
   });
 });
