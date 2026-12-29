@@ -48,7 +48,7 @@ export default async function Assignments({ searchParams }: { searchParams: Prom
     <div className="grid gap-6">
       <div>
         {heading}
-        <p className="mt-2 break-words text-muted-foreground">Học kỳ hiện hành: {semester.name}</p>
+        <p className="mt-2 text-muted-foreground">Học kỳ hiện hành: {semester.name}</p>
       </div>
       {courses.length === 0 ? (
         <p className="text-muted-foreground">Học kỳ này chưa có môn học.{" "}
@@ -83,7 +83,7 @@ export default async function Assignments({ searchParams }: { searchParams: Prom
             {data.length > 0 && (
               <ul className="grid gap-3">
                 {data.slice(0, pageSize).map((assignment) => (
-                  <li key={assignment.id} className="grid gap-1 break-words rounded-xl border border-border bg-card p-4">
+                  <li key={assignment.id} className="grid gap-1 rounded-xl border border-border bg-card p-4">
                     <Link className="font-semibold text-primary underline-offset-4 hover:underline"
                       href={`/assignments/${assignment.id}`}>{assignment.title}</Link>
                     <p className="text-sm text-muted-foreground">{assignment.courses.name} · {statusLabels[assignmentStatus.parse(assignment.status)]}</p>

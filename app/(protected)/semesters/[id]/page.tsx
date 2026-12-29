@@ -23,7 +23,7 @@ export default async function Semester({ params }: { params: Promise<{ id: strin
   return (
     <div className="grid max-w-2xl gap-5">
       <Link className="justify-self-start text-primary underline" href="/semesters">Về danh sách học kỳ</Link>
-      <h1 className="break-words text-3xl font-bold tracking-tight">{data.name}</h1>
+      <h1 className="text-3xl font-bold tracking-tight">{data.name}</h1>
       {data.is_active ? (
         <p className="text-muted-foreground">Học kỳ hiện hành.{" "}
           <Link className="font-semibold text-primary underline" href="/courses">Xem môn học</Link>

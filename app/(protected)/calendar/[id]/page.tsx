@@ -25,7 +25,7 @@ export default async function Schedule({ params }: { params: Promise<{ id: strin
     <div className="grid max-w-2xl gap-5">
       <Link className="justify-self-start text-primary underline" href="/calendar">Về lịch tuần</Link>
       <h1 className="text-3xl font-bold tracking-tight">Sửa ca học</h1>
-      <p className="break-words text-muted-foreground">
+      <p className="text-muted-foreground">
         <Link className="text-primary underline" href={`/courses/${data.course_id}`}>{data.courses.name}</Link>
         {" · "}Lặp hằng tuần theo giờ Việt Nam
       </p>
