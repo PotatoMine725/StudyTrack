@@ -103,10 +103,14 @@ test("AC-08, AC-09, AC-16 • schedule CRUD, semester boundaries and local deadl
   await page.goto(weekUrl);
   await expect(day("23/12/2026").getByRole("link")).toHaveCount(2);
   await day("23/12/2026").getByRole("link", { name: /Phòng mới/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Sửa ca học" })).toBeVisible();
   await page.getByLabel("Ngày học").selectOption("5");
   await page.getByLabel("Địa điểm (tùy chọn)").fill("Phòng đã sửa");
   await page.getByRole("button", { name: "Lưu ca học" }).click();
   await expect(page.getByRole("status")).toHaveText("Đã lưu thay đổi.");
+  const { data: stored } = await db.from("class_schedules").select("day_of_week, location")
+    .eq("id", slotUrl.split("/").at(-1)).single().throwOnError();
+  expect(stored).toEqual({ day_of_week: 5, location: "Phòng đã sửa" });
   await page.reload();
   await expect(page.getByLabel("Ngày học")).toHaveValue("5");
   await page.goto(weekUrl);
