@@ -14,6 +14,7 @@ export default async function StudentLayout({ children }: { children: ReactNode 
         <Link className="inline-flex min-h-10 items-center font-semibold text-primary" href="/semesters">Học kỳ</Link>
         <Link className="inline-flex min-h-10 items-center font-semibold text-primary" href="/courses">Môn học</Link>
         <Link className="inline-flex min-h-10 items-center font-semibold text-primary" href="/assignments">Bài tập</Link>
+        <Link className="inline-flex min-h-10 items-center font-semibold text-primary" href="/calendar">Lịch tuần</Link>
         <Link className="inline-flex min-h-10 items-center font-semibold text-primary" href="/settings">Hồ sơ</Link>
         <form action={signOut} className="ml-auto">
           <button className="min-h-10 cursor-pointer rounded-md px-2 font-semibold text-primary hover:bg-card" type="submit">Đăng xuất</button>

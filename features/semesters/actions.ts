@@ -9,7 +9,7 @@ import { requireStudent } from "@/lib/auth/student";
 import { semesterFieldNames, semesterFields } from "./fields";
 
 function refreshSemesterViews() {
-  for (const path of ["/semesters", "/courses", "/assignments", "/dashboard"]) revalidatePath(path);
+  for (const path of ["/semesters", "/courses", "/assignments", "/dashboard", "/calendar"]) revalidatePath(path);
 }
 
 export async function createSemester(_previous: ActionResult | null, form: FormData): Promise<ActionResult> {
