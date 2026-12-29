@@ -83,6 +83,9 @@ Use one fixed IANA zone and server-supplied reference instant for risk, recurren
 - The first verified profile read creates the row if absent. User metadata supplies the initial display name only. A conflict preserves the existing name. All profile writes run with the student's JWT and derive the row ID from verified Auth.
 - Phase 3 adds proxy matching and server verification for `/semesters`, `/courses`, `/assignments`, and their detail routes. The semester create action also ensures the verified student's profile exists before calling the existing RPC.
 - Course and assignment lists use the persisted active semester. Owner-scoped detail routes can show a record from another semester. Create forms use the semester shown when the form was rendered and validate the parent again on submission.
+- Phase 4 adds `/calendar` and owner-scoped `/calendar/[id]` to the protected routes and proxy. Schedule creation checks the course against the rendered semester and verified owner. Editing updates weekday, start time, end time and location. The existing column grants protect the parent course reference.
+- Calendar queries scope records to the active semester. The view filters class occurrences by the inclusive semester dates and queries assignment deadlines within the displayed week in the academic timezone.
+- Dashboard takes one server timestamp per render and issues owner- and semester-scoped reads. Exact filtered counts use the Data API count metadata. The data lists return at most five upcoming and five overdue rows per page, ordered by deadline then ID. Course, assignment and semester actions revalidate the affected views.
 
 ## 6. Deployment/free-tier plan
 

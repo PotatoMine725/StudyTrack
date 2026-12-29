@@ -5,7 +5,7 @@ import { AcademicForm } from "@/features/academic/forms";
 import { SemesterPrompt } from "@/features/academic/list";
 import { assignmentStatus, statusLabels } from "@/features/assignments/fields";
 import { createSchedule } from "@/features/calendar/actions";
-import { weekdays } from "@/features/calendar/fields";
+import { formatScheduleTime, weekdays } from "@/features/calendar/fields";
 import { schedules, weeklyAssignments } from "@/features/calendar/queries";
 import { ScheduleFields } from "@/features/calendar/schedule-fields";
 import { calendarWeek, deadlineDay, occursOn } from "@/features/calendar/week";
@@ -27,7 +27,7 @@ function SlotLink({ slot }: { slot: Slot }) {
   return (
     <Link href={`/calendar/${slot.id}`} className="grid gap-1 rounded-md border-l-4 border-primary bg-indigo-50 p-2 text-sm hover:underline">
       <span className="font-semibold tabular-nums text-primary">
-        {slot.start_time.slice(0, 5)}–{slot.end_time.slice(0, 5)}
+        {formatScheduleTime(slot.start_time)}–{formatScheduleTime(slot.end_time)}
       </span>
       <strong>{slot.courses.name}</strong>
       {slot.location && <span>{slot.location}</span>}

@@ -57,6 +57,7 @@ describe("AC-08, AC-09, AC-16 • local week", () => {
   it("accepts midnight, normalizes location and rejects invalid weekdays and ranges", () => {
     const slot = { day_of_week: "1", start_time: "00:00", end_time: "09:30", location: " " };
     expect(scheduleFields.parse(slot)).toEqual({ ...slot, day_of_week: 1, location: null });
+    expect(scheduleFields.safeParse({ ...slot, start_time: "09:30:00", end_time: "09:30:00.000001" }).success).toBe(true);
     for (const invalid of [{ day_of_week: "0" }, { day_of_week: "8" }, { day_of_week: "1.5" },
       { start_time: "09:30" }, { start_time: "09:30", end_time: "09:30:00" },
       { start_time: "09:31" }, { end_time: "24:00" },

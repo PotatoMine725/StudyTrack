@@ -7,7 +7,13 @@ const time = z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d{1,6}
 });
 
 function comparableTime(value: string) {
-  return value.length === 5 ? value + ":00.000000" : value.padEnd(9, ".").padEnd(15, "0");
+  const [clock, fraction = ""] = value.split(".");
+  const seconds = clock.length === 5 ? clock + ":00" : clock;
+  return seconds + "." + fraction.padEnd(6, "0");
+}
+
+export function formatScheduleTime(value: string) {
+  return value.length === 8 && value.endsWith(":00") ? value.slice(0, 5) : value;
 }
 
 export const scheduleFields = z.object({

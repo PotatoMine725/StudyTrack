@@ -2,6 +2,8 @@
 
 Phase 2 implements P-02, P-03 and P-04 in [20261227150237_studytrack_schema.sql](../supabase/migrations/20261227150237_studytrack_schema.sql). The migration creates the five release tables, indexes, grants, owner policies, update timestamp triggers, and semester workflow functions in one transaction.
 
+Phase 4 uses this migration for calendar CRUD and dashboard reads. Apply it using the existing setup procedure when creating a new stack.
+
 ## 1. Model
 ```mermaid
 erDiagram

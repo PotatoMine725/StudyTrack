@@ -2,10 +2,17 @@ import { execFileSync, execSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 
+// Optional isolated stack when Windows reserves the default local port range.
+const alternate = process.env.STUDYTRACK_ISOLATED_STACK === "1";
+const statusCommand = alternate
+  ? "supabase status --workdir .npm-cache/phase4-local --output json"
+  : "supabase status --output json";
+const container = alternate ? "supabase_db_studytrack-phase4" : "supabase_db_studytrack";
+
 export function getLocalSupabase() {
   let status: { API_URL?: string; PUBLISHABLE_KEY?: string; SECRET_KEY?: string };
   try {
-    status = JSON.parse(execSync("supabase status --output json", {
+    status = JSON.parse(execSync(statusCommand, {
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
       env: { ...process.env, SUPABASE_TELEMETRY_DISABLED: "1" },
@@ -14,10 +21,10 @@ export function getLocalSupabase() {
     throw new Error("Start the local StudyTrack Supabase stack before running these tests.");
   }
 
-  const url = "http://127.0.0.1:54421";
+  const url = alternate ? "http://127.0.0.1:45421" : "http://127.0.0.1:54421";
   if (status.API_URL !== url || !status.PUBLISHABLE_KEY?.startsWith("sb_publishable_") ||
       !status.SECRET_KEY?.startsWith("sb_secret_")) {
-    throw new Error("Expected the isolated StudyTrack Supabase stack on port 54421.");
+    throw new Error(`Expected the isolated StudyTrack Supabase stack at ${url}.`);
   }
 
   const options = { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } };
@@ -56,6 +63,6 @@ export function getLocalSupabase() {
 
 export function localSql(sql: string) {
   return execFileSync("docker", [
-    "exec", "-i", "supabase_db_studytrack", "psql", "-XAtq", "-v", "ON_ERROR_STOP=1", "-U", "postgres", "-d", "postgres",
+    "exec", "-i", container, "psql", "-XAtq", "-v", "ON_ERROR_STOP=1", "-U", "postgres", "-d", "postgres",
   ], { input: sql, encoding: "utf8" }).trim();
 }

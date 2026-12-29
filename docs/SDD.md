@@ -1,5 +1,5 @@
 # StudyTrack — Preliminary Software Design Document
-**Version:** 0.4 · **Status:** Phase 3 authorized
+**Version:** 0.5 · **Status:** Phase 4 authorized
 
 ## 1. Context and objectives
 Sinh viên thường quản lý lịch học, bài tập và hạn nộp ở LMS, chat, ghi chú và lịch cá nhân rời rạc. StudyTrack gom các dữ liệu do người dùng tự nhập vào một dashboard nhằm:
@@ -52,6 +52,7 @@ Out of scope: AI/ML, automatic study scheduling, estimated-hour optimization, no
 | D-09 | Owner duyệt review và cho phép Phase 1 foundation, bao gồm khởi tạo Git local. Các phase sau cần ủy quyền riêng. |
 | D-10 | Owner duyệt Phase 2: Supabase local, migrations, demo-only auth và kiểm thử RLS với hai tài khoản. |
 | D-11 | Owner duyệt Phase 3: CRUD học kỳ, môn học, bài tập và chọn học kỳ hiện hành. Thực hiện trên `feat/academic-crud`, kiểm thử theo AC và mở PR vào `develop`. |
+| D-12 | Owner duyệt Phase 4 trên `feat/calendar-dashboard` với CRUD lịch học, lịch tuần và dashboard. Kiểm thử AC-07–10, AC-16 và mở PR vào `develop`. |
 
 ### BASELINE — thiết kế sau review
 | ID | Decision | Rationale |
