@@ -94,7 +94,7 @@ test("AC-08, AC-09, AC-16 • schedule CRUD, semester boundaries and local deadl
   await page.getByLabel("Giờ kết thúc").fill("08:00");
   await page.getByLabel("Địa điểm (tùy chọn)").fill("Phòng mới");
   await page.getByRole("button", { name: "Tạo ca học" }).click();
-  await expect(page.getByRole("alert")).toContainText("Giờ kết thúc phải sau giờ bắt đầu");
+  await expect(page.getByRole("main").getByRole("alert")).toContainText("Giờ kết thúc phải sau giờ bắt đầu");
   await page.getByLabel("Giờ kết thúc").fill("09:15");
   await page.getByRole("button", { name: "Tạo ca học" }).click();
   await expect(page.getByRole("heading", { name: "Sửa ca học" })).toBeVisible();
