@@ -1,12 +1,12 @@
 # StudyTrack — Development Starter Kit
 
-**Phiên bản:** 0.5 · Lịch tuần và tổng quan học kỳ · Phase 4
+**Phiên bản:** 0.6 · Rà soát mobile, khả năng truy cập và hiệu năng · Phase 5
 
 StudyTrack là ứng dụng web quản lý hoạt động học tập cá nhân cho sinh viên. Đây là nhánh web độc lập, rút gọn từ các ý tưởng nghiệp vụ của SmartStudyPlanner, không phải port desktop và không phải dịch vụ tạo e-portfolio. Nhà tài trợ đã có công cụ e-portfolio, do đó sản phẩm tập trung vào giá trị sử dụng hàng ngày.
 
 ## Quyết định phát hành đầu
 
-Giao diện tiếng Việt. Đăng nhập email/password dành cho tài khoản demo tạo trước. Hoãn Notes và khôi phục mật khẩu. Quyết định và phạm vi được duyệt nằm trong SDD D-06–D-12.
+Giao diện tiếng Việt. Đăng nhập email/password dành cho tài khoản demo tạo trước. Hoãn Notes và khôi phục mật khẩu. Quyết định và phạm vi được duyệt nằm trong SDD D-06–D-13.
 
 ## Chạy local
 
@@ -32,6 +32,7 @@ Mở [Studio local](http://127.0.0.1:54423), vào **Authentication → Users →
 - Có thể lọc bài tập theo môn và trạng thái. Hạn nộp dùng giờ Việt Nam. Bài chưa có hạn xếp cuối danh sách. Mở lại bài đã hoàn thành đưa bài về **Cần làm**.
 - Trong **Lịch tuần** (`/calendar`), thêm ca theo môn, thứ, giờ và địa điểm tùy chọn. Chọn một ca để sửa giờ, thứ, địa điểm hoặc xóa. Ca lặp theo thứ trong khoảng ngày học kỳ. Danh sách **Ca học định kỳ** cho phép mở ca ngoài tuần đang xem. Lịch hiển thị cả bài có hạn nộp ngoài khoảng ngày học kỳ nếu hạn thuộc tuần đang xem.
 - **Tổng quan** (`/dashboard`) hiển thị số môn, số bài và tiến độ học kỳ hiện hành. Xem 5 bài sắp đến hạn gần nhất, duyệt các trang bài quá hạn và xem số bài chưa hoàn thành đến hạn mỗi ngày từ hôm nay đến 6 ngày sau, theo giờ Việt Nam.
+- Liên kết đầu trang **Đến nội dung chính** xuất hiện khi dùng Tab. Menu học tập đánh dấu trang đang mở. Trong xác nhận xóa, nhấn Escape để hủy và trở về nút xóa.
 
 API local dùng cổng `54421`, PostgreSQL dùng `54422`. Docker CLI có thể công bố các cổng này và Studio trên mọi giao diện mạng. Dùng stack với dữ liệu giả trên máy và mạng tin cậy. Dừng bằng `npx supabase stop --project-id studytrack` khi xong. Lệnh giữ volume local.
 
@@ -48,6 +49,8 @@ npm run build
 Với stack local đang chạy, dùng `npx playwright install chromium` rồi `npm run test:e2e`. Trên Windows có thể đặt `$env:STUDYTRACK_E2E_CHANNEL = 'msedge'` để dùng Edge đã cài. E2E tự chạy production build trên cổng `3219`. Test tích hợp và E2E tạo tài khoản giả tạm thời, dùng role thông thường để kiểm tra truy cập và xóa fixture sau mỗi bộ test. Publishable key là khóa duy nhất dùng trong app.
 
 Các ca Phase 3 kiểm tra AC-04–06, AC-11 và AC-15. Phase 4 thêm AC-07–10 và AC-16 trong `tests/unit/calendar-dashboard.test.ts`, `tests/integration/dashboard.test.ts` và `tests/e2e/calendar-dashboard.spec.ts`. Bộ tích hợp chạy lại AC-12–14 và kiểm tra số đếm dashboard vượt 1.000 bài. E2E đặt múi giờ trình duyệt khác Việt Nam để kiểm tra ngày và giờ nộp.
+
+Phase 5 bổ sung AC-17 trong `tests/e2e/responsive.spec.ts` và AC-19 trong `tests/e2e/dashboard-performance.spec.ts`. Môi trường, kết quả và phạm vi rà soát nằm trong [Báo cáo Phase 5](docs/PHASE_5_VERIFICATION.md).
 
 `npx supabase start` áp dụng migration khi tạo stack lần đầu. Dùng `npx supabase db push` để áp dụng migration mới lên stack local đã có. `npx supabase db reset --no-seed` xóa dữ liệu và dựng lại **chỉ trên stack local dùng riêng cho kiểm thử**. Chi tiết migration và sinh type nằm trong [DATABASE.md](docs/DATABASE.md).
 
