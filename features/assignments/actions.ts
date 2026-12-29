@@ -8,6 +8,12 @@ import { requireStudent } from "@/lib/auth/student";
 import { deadlineInput } from "@/lib/time/academic-time";
 import { assignmentFieldNames, assignmentFields } from "./fields";
 
+function refreshAssignmentViews() {
+  revalidatePath("/assignments");
+  revalidatePath("/dashboard");
+  revalidatePath("/calendar");
+}
+
 export async function createAssignment(semesterId: string, _previous: ActionResult | null, form: FormData): Promise<ActionResult> {
   const { supabase, user } = await requireStudent("write");
   const course = recordId.safeParse(form.get("course_id"));
@@ -25,7 +31,7 @@ export async function createAssignment(semesterId: string, _previous: ActionResu
   if (error?.code === "23503") return unavailable;
   if (error || !data) return saveFailed;
 
-  revalidatePath("/assignments");
+  refreshAssignmentViews();
   redirect(`/assignments/${data.id}`);
 }
 
@@ -47,7 +53,7 @@ export async function updateAssignment(id: string, _previous: ActionResult | nul
     .eq("id", id).eq("owner_id", user.id).select("id").maybeSingle();
   if (error) return saveFailed;
   if (!data) return unavailable;
-  revalidatePath("/assignments");
+  refreshAssignmentViews();
   revalidatePath(`/assignments/${id}`);
   return saved;
 }
@@ -62,7 +68,7 @@ export async function changeAssignmentCompletion(id: string, completed: boolean)
   const { data, error } = await query.select("id").maybeSingle();
   if (error) return saveFailed;
   if (!data) return { ok: false, message: "Mục này không còn khả dụng hoặc trạng thái đã đổi. Hãy tải lại trang." };
-  revalidatePath("/assignments");
+  refreshAssignmentViews();
   revalidatePath(`/assignments/${id}`);
   return saved;
 }
@@ -75,7 +81,7 @@ export async function deleteAssignment(id: string): Promise<ActionResult> {
     .eq("id", id).eq("owner_id", user.id).select("id").maybeSingle();
   if (error) return { ok: false, message: "Không thể xóa bài tập. Vui lòng thử lại." };
   if (!data) return unavailable;
-  revalidatePath("/assignments");
+  refreshAssignmentViews();
   revalidatePath(`/assignments/${id}`);
   redirect("/assignments");
 }

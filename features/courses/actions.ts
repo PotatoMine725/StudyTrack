@@ -7,6 +7,13 @@ import { invalidForm, saved, saveFailed, unavailable, type ActionResult } from "
 import { requireStudent } from "@/lib/auth/student";
 import { courseFieldNames, courseFields } from "./fields";
 
+function refreshCourseViews() {
+  revalidatePath("/assignments");
+  revalidatePath("/dashboard");
+  revalidatePath("/calendar");
+  revalidatePath("/calendar/[id]", "page");
+}
+
 export async function createCourse(semesterId: string, _previous: ActionResult | null, form: FormData): Promise<ActionResult> {
   const { supabase, user } = await requireStudent("write");
   if (!recordId.safeParse(semesterId).success) return unavailable;
@@ -24,7 +31,7 @@ export async function createCourse(semesterId: string, _previous: ActionResult |
   if (error || !data) return saveFailed;
 
   revalidatePath("/courses");
-  revalidatePath("/assignments");
+  refreshCourseViews();
   redirect(`/courses/${data.id}`);
 }
 
@@ -39,7 +46,7 @@ export async function updateCourse(id: string, _previous: ActionResult | null, f
   if (error) return saveFailed;
   if (!data) return unavailable;
   revalidatePath("/courses");
-  revalidatePath("/assignments");
+  refreshCourseViews();
   revalidatePath("/assignments/[id]", "page");
   revalidatePath(`/courses/${id}`);
   return saved;
@@ -57,7 +64,7 @@ export async function deleteCourse(id: string): Promise<ActionResult> {
   if (error) return { ok: false, message: "Không thể xóa môn học. Vui lòng thử lại." };
   if (!data) return unavailable;
   revalidatePath("/courses");
-  revalidatePath("/assignments");
+  refreshCourseViews();
   revalidatePath(`/courses/${id}`);
   redirect("/courses");
 }
