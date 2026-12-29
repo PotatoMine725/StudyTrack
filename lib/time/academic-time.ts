@@ -42,10 +42,32 @@ export function parseDeadline(input: string): string | null {
   return iso.startsWith("0000") ? `0001${iso.slice(4, -1).replace("T", " ")}+00 BC` : iso;
 }
 
-export function deadlineInput(deadline: string | null) {
-  if (!deadline) return "";
+export function deadlineInstant(deadline: string) {
   // PostgREST emits PostgreSQL's BC suffix for the first local day of year 1.
   const dateTime = deadline.endsWith(" BC") ? "0000" + deadline.slice(4, -3) : deadline;
   const iso = dateTime.replace(" ", "T").replace(/([+-]\d{2})$/, "$1:00");
-  return new Date(wallClock(Date.parse(iso))).toISOString().slice(0, -1);
+  return Date.parse(iso);
+}
+
+export function deadlineInput(deadline: string | null) {
+  if (!deadline) return "";
+  return new Date(wallClock(deadlineInstant(deadline))).toISOString().slice(0, -1);
+}
+
+export function academicDate(instant: number) {
+  return new Date(wallClock(instant)).toISOString().slice(0, 10);
+}
+
+// UTC here is only a coordinate system for arithmetic on ISO calendar dates.
+export function addDays(date: string, days: number) {
+  const value = new Date(date + "T00:00:00Z");
+  value.setUTCDate(value.getUTCDate() + days);
+  return value.toISOString().split("T")[0];
+}
+
+export function startOfDay(date: string) {
+  // A historical clock jump may skip midnight in the academic zone.
+  const start = parseDeadline(date + "T00:00") ?? parseDeadline(date + "T01:00");
+  if (!start) throw new Error("Ngày không hợp lệ.");
+  return start;
 }
