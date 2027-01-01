@@ -26,7 +26,7 @@ export default async function Semesters({ searchParams }: { searchParams: Promis
     <div className="grid gap-6">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Học kỳ</h1>
-        {active.data && <p className="mt-2 break-words text-muted-foreground">Học kỳ hiện hành: {active.data.name}</p>}
+        {active.data && <p className="mt-2 text-muted-foreground">Học kỳ hiện hành: {active.data.name}</p>}
         {!active.data && semesters.data.length > 0 &&
           <p className="mt-2 text-muted-foreground">Mở một học kỳ để chọn làm học kỳ hiện hành.</p>}
       </div>
@@ -39,7 +39,7 @@ export default async function Semesters({ searchParams }: { searchParams: Promis
             <ul className="grid gap-3">
               {semesters.data.slice(0, pageSize).map((semester) => (
                 <li key={semester.id} className="rounded-xl border border-border bg-card p-4">
-                  <Link className="block break-words font-semibold text-primary underline-offset-4 hover:underline"
+                  <Link className="block font-semibold text-primary underline-offset-4 hover:underline"
                     href={`/semesters/${semester.id}`}>{semester.name}</Link>
                   <p className="mt-1 text-sm text-muted-foreground">{semester.start_date} – {semester.end_date}</p>
                   {semester.is_active && <p className="mt-1 text-sm font-semibold text-primary">Hiện hành</p>}

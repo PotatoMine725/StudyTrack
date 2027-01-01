@@ -1,6 +1,6 @@
 # Requirements — v0.2
 
-All IDs are stable for traceability. P0 unless noted. Release decisions are recorded in SDD D-06–D-09.
+All IDs are stable for traceability. P0 unless noted. See the SDD decision ledger for release and phase approvals.
 
 ## Actors and routing
 Guests can see the landing and login. Signed-in students can see their private dashboard and academic records. The UI is Vietnamese.

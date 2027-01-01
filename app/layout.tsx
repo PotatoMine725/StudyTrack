@@ -23,7 +23,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </Link>
           </div>
         </header>
-        <main id="noi-dung" tabIndex={-1} className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-20">
+        <main id="noi-dung" tabIndex={-1}
+          className="mx-auto max-w-6xl px-5 py-6 [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring sm:px-8 sm:py-12">
           {children}
         </main>
       </body>

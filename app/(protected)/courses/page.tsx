@@ -28,7 +28,7 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
     <div className="grid gap-6">
       <div>
         {heading}
-        <p className="mt-2 break-words text-muted-foreground">Học kỳ hiện hành: {semester.name}</p>
+        <p className="mt-2 text-muted-foreground">Học kỳ hiện hành: {semester.name}</p>
       </div>
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]">
         <section className="grid gap-4" aria-label="Danh sách môn học">
@@ -39,9 +39,9 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
             <ul className="grid gap-3">
               {data.slice(0, pageSize).map((course) => (
                 <li key={course.id} className="rounded-xl border border-border bg-card p-4">
-                  <Link className="block break-words font-semibold text-primary underline-offset-4 hover:underline"
+                  <Link className="block font-semibold text-primary underline-offset-4 hover:underline"
                     href={`/courses/${course.id}`}>{course.name}</Link>
-                  <div className="mt-1 flex flex-wrap gap-x-3 break-words text-sm text-muted-foreground">
+                  <div className="mt-1 flex flex-wrap gap-x-3 text-sm text-muted-foreground">
                     {course.course_code && <span className="min-w-0">{course.course_code}</span>}
                     {course.credits !== null && <span>{course.credits} tín chỉ</span>}
                     {course.instructor && <span className="min-w-0">{course.instructor}</span>}

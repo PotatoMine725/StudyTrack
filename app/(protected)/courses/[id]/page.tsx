@@ -24,8 +24,8 @@ export default async function Course({ params }: { params: Promise<{ id: string 
   return (
     <div className="grid max-w-2xl gap-5">
       <Link className="justify-self-start text-primary underline" href="/courses">Về danh sách môn học</Link>
-      <h1 className="break-words text-3xl font-bold tracking-tight">{data.name}</h1>
-      <p className="break-words text-muted-foreground">Học kỳ:{" "}
+      <h1 className="text-3xl font-bold tracking-tight">{data.name}</h1>
+      <p className="text-muted-foreground">Học kỳ:{" "}
         <Link className="text-primary underline" href={`/semesters/${data.semester_id}`}>{data.semesters.name}</Link>
         {data.semesters.is_active && <> · <Link className="text-primary underline" href={`/assignments?course=${id}`}>Xem bài tập</Link></>}
       </p>
