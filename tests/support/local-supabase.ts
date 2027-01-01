@@ -2,12 +2,16 @@ import { execFileSync, execSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 
-// Optional isolated stack when Windows reserves the default local port range.
-const alternate = process.env.STUDYTRACK_ISOLATED_STACK === "1";
-const statusCommand = alternate
-  ? "supabase status --workdir .npm-cache/phase4-local --output json"
+// Named test stacks use the alternate local ports and a dedicated Docker volume.
+const testStack = process.env.STUDYTRACK_TEST_STACK ??
+  (process.env.STUDYTRACK_ISOLATED_STACK === "1" ? "phase4" : undefined);
+if (testStack !== undefined && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(testStack)) {
+  throw new Error("STUDYTRACK_TEST_STACK must be a lowercase name with letters, digits or hyphens.");
+}
+const statusCommand = testStack
+  ? `supabase status --workdir .npm-cache/${testStack}-local --output json`
   : "supabase status --output json";
-const container = alternate ? "supabase_db_studytrack-phase4" : "supabase_db_studytrack";
+const container = testStack ? `supabase_db_studytrack-${testStack}` : "supabase_db_studytrack";
 
 export function getLocalSupabase() {
   let status: { API_URL?: string; PUBLISHABLE_KEY?: string; SECRET_KEY?: string };
@@ -21,7 +25,7 @@ export function getLocalSupabase() {
     throw new Error("Start the local StudyTrack Supabase stack before running these tests.");
   }
 
-  const url = alternate ? "http://127.0.0.1:45421" : "http://127.0.0.1:54421";
+  const url = testStack ? "http://127.0.0.1:45421" : "http://127.0.0.1:54421";
   if (status.API_URL !== url || !status.PUBLISHABLE_KEY?.startsWith("sb_publishable_") ||
       !status.SECRET_KEY?.startsWith("sb_secret_")) {
     throw new Error(`Expected the isolated StudyTrack Supabase stack at ${url}.`);

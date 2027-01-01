@@ -6,7 +6,7 @@ StudyTrack là ứng dụng web quản lý hoạt động học tập cá nhân 
 
 ## Quyết định phát hành đầu
 
-Giao diện tiếng Việt. Đăng nhập email/password dành cho tài khoản demo tạo trước. Hoãn Notes và khôi phục mật khẩu. Quyết định và phạm vi được duyệt nằm trong SDD D-06–D-13.
+Giao diện tiếng Việt. Đăng nhập email/password dành cho tài khoản demo tạo trước. Hoãn Notes và khôi phục mật khẩu. Quyết định và phạm vi được duyệt nằm trong SDD D-06–D-14.
 
 ## Chạy local
 
@@ -52,25 +52,43 @@ Các ca Phase 3 kiểm tra AC-04–06, AC-11 và AC-15. Phase 4 thêm AC-07–10
 
 Phase 5 bổ sung AC-17 trong `tests/e2e/responsive.spec.ts` và AC-19 trong `tests/e2e/dashboard-performance.spec.ts`. Môi trường, kết quả và phạm vi rà soát nằm trong [Báo cáo Phase 5](docs/PHASE_5_VERIFICATION.md).
 
+Phase 6 đã xác minh AC-20 trên checkout sạch và Supabase local. Xem kết quả và điều kiện phát hành trong [Báo cáo kiểm thử local Phase 6](docs/PHASE_6_LOCAL_VERIFICATION.md).
+
 `npx supabase start` áp dụng migration khi tạo stack lần đầu. Dùng `npx supabase db push` để áp dụng migration mới lên stack local đã có. `npx supabase db reset --no-seed` xóa dữ liệu và dựng lại **chỉ trên stack local dùng riêng cho kiểm thử**. Chi tiết migration và sinh type nằm trong [DATABASE.md](docs/DATABASE.md).
 
-### Cổng kiểm thử dự phòng trên Windows
+### Stack kiểm thử riêng
 
-Nếu Windows giữ các cổng `54420–54423`, có thể dùng stack kiểm thử riêng trên `45420–45423`. Lệnh dưới đây áp dụng cho lần tạo stack, với Docker đang chạy và các cổng dự phòng còn trống. Stack chứa fixture giả và nằm trong thư mục Git bỏ qua.
+Sau `npm ci`, chạy khối PowerShell dưới đây trong một phiên riêng với Docker đang chạy. Mỗi lượt tạo một project và volume mới để kiểm tra migration trên database trống. **Chạy một lượt tại một thời điểm trên mỗi máy** vì các stack dùng chung cổng `45420–45423` và E2E dùng cổng `3219`. Stack chỉ chứa dữ liệu giả và cấu hình nằm trong thư mục Git bỏ qua.
 
 ```powershell
-$testWorkdir = '.npm-cache/phase4-local'
+$ErrorActionPreference = 'Stop'
+$testPorts = 45420, 45421, 45422, 45423, 3219
+$busyPorts = Get-NetTCPConnection -State Listen | Where-Object { $_.LocalPort -in $testPorts }
+if ($busyPorts) { throw 'Cổng kiểm thử đang được sử dụng. Chạy lại sau khi lượt kia kết thúc.' }
+
+Remove-Item Env:SUPABASE_STACK -ErrorAction SilentlyContinue
+$env:STUDYTRACK_TEST_STACK = 'test-' + [guid]::NewGuid().ToString('N').Substring(0, 12)
+$testProject = "studytrack-$env:STUDYTRACK_TEST_STACK"
+$testWorkdir = ".npm-cache/${env:STUDYTRACK_TEST_STACK}-local"
 New-Item -ItemType Directory -Path "$testWorkdir/supabase" -Force | Out-Null
 Copy-Item -Recurse -LiteralPath supabase/migrations -Destination "$testWorkdir/supabase"
-(Get-Content -Raw supabase/config.jsonc).Replace('"studytrack"', '"studytrack-phase4"').Replace('5442', '4542') |
+(Get-Content -Raw supabase/config.jsonc).Replace('"studytrack"', ('"' + $testProject + '"')).Replace('5442', '4542') |
   Set-Content -Encoding ascii "$testWorkdir/supabase/config.jsonc"
-$null = npx supabase start --workdir $testWorkdir --output json
-$env:STUDYTRACK_ISOLATED_STACK = '1'
-$env:STUDYTRACK_E2E_CHANNEL = 'msedge'
-$env:TZ = 'America/New_York'
-npm run test:integration
-npm run test:e2e
-npx supabase stop --workdir $testWorkdir --project-id studytrack-phase4
+try {
+  $null = npx supabase start --workdir $testWorkdir --output json
+  if ($LASTEXITCODE -ne 0) { throw "Không khởi động được stack $testProject." }
+
+  $env:STUDYTRACK_E2E_CHANNEL = 'msedge'
+  $env:TZ = 'America/New_York'
+  npm run test:integration
+  if ($LASTEXITCODE -ne 0) { throw 'Integration test thất bại.' }
+  npm run test:e2e
+  if ($LASTEXITCODE -ne 0) { throw 'E2E test thất bại.' }
+} finally {
+  npx supabase stop --workdir $testWorkdir --project-id $testProject
+  if ($LASTEXITCODE -ne 0) { Write-Warning "Cần dừng stack local $testProject." }
+  Remove-Item Env:STUDYTRACK_TEST_STACK
+}
 ```
 
 ## Bản đồ tài liệu
