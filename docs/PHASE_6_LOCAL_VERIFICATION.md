@@ -19,6 +19,24 @@ Windows build 26300, Docker 29.8.0, Node.js 24.14.1, npm 11.11.0, Next.js 16.5.3
 | `npm run test:e2e` | 13/13 trên Edge. Playwright tự chạy lại production build. |
 | `supabase stop --workdir .npm-cache/phase6-local --project-id studytrack-phase6` | Đã dừng stack. Kiểm tra trước khi dừng xác nhận 0 tài khoản và 0 dòng trong cả 5 bảng ứng dụng sau khi dọn fixture. |
 
+## Chạy lại trên HEAD của PR #4 khi review
+
+Lượt review chạy từ bản trích xuất sạch của `3c323b49e9c37f9bc8eabfe7f0825871700ddb0a`. Phần chênh từ `6465488` đến commit này chỉ gồm tài liệu Markdown. Lượt review dùng Node.js 24.14.1, npm 11.11.0, Docker 29.8.0 và một stack local mới tại `127.0.0.1:45421`. Playwright chạy Edge với `TZ=America/New_York`.
+
+| Lệnh | Kết quả |
+|---|---|
+| `npm ci --offline --no-audit --no-fund --cache D:/Code/StudyTrack/.npm-cache/phase6-npm` | Cài 206 gói từ lockfile. |
+| `npm run lint` | Qua. |
+| `npm run typecheck` | Qua. |
+| `npm test` | 34/34 unit qua. |
+| `.\node_modules\.bin\supabase.cmd start --workdir .npm-cache/pr4-review-10a1f0690e-local --output json` | Áp dụng `20261227150237_studytrack_schema.sql` trên stack mới và xác nhận phiên bản trong lịch sử migration. |
+| `npm run test:integration` | 20/20 integration qua. |
+| `npm run build` | Qua. Next.js cảnh báo phát hiện hai lockfile vì bản trích xuất nằm trong thư mục repo. |
+| `npm run test:e2e` | 13/13 trên Edge qua, gồm các độ rộng 360, 390 và 1280 px. |
+| `.\node_modules\.bin\supabase.cmd stop --workdir .npm-cache/pr4-review-10a1f0690e-local --project-id studytrack-pr4-review-10a1f0690e` | Đã dừng stack local. |
+
+Khối PowerShell đã sửa trong README được kiểm tra trên cùng bản mã. Khi cổng bận, khối dừng trước khi tạo stack. Khi mô phỏng lỗi `supabase start`, khối bỏ qua các lệnh test và chỉ gọi dọn project của lượt đó. Lượt chạy thật qua 20/20 integration và 13/13 E2E rồi dừng stack local.
+
 ## Bằng chứng nghiệm thu
 
 | Phạm vi | Kết quả local |
@@ -29,11 +47,11 @@ Windows build 26300, Docker 29.8.0, Node.js 24.14.1, npm 11.11.0, Next.js 16.5.3
 | FR-09, NFR-03 · AC-17 | E2E qua các luồng điều hướng, CRUD, focus, thông báo và reflow ở 360, 390 và 1280 px. Phase 5 đã ghi kiểm tra lỗi dịch vụ thủ công. [Báo cáo Phase 5](PHASE_5_VERIFICATION.md) |
 | FR-08 · AC-18 và nhánh khôi phục của AC-03 | N/A theo D-08. |
 | NFR-04, NFR-08 · AC-19 | E2E xác nhận số đếm vượt giới hạn API, danh sách tối đa 5 mục mỗi trang và cô lập cache khi đổi tài khoản. Kết quả đo loopback ở bảng dưới. |
-| NFR-07 · AC-20 | PASS. Cài từ lockfile, lint, typecheck, unit, integration, build và E2E đều qua. |
+| NFR-07 · AC-20 | PASS trên `6465488` và `3c323b4`. Cài từ lockfile, lint, typecheck, unit, integration, build và E2E đều qua. |
 | NFR-06 · AC-21–22 | Chờ phê duyệt môi trường. Xác minh HTTPS, điều kiện free tier và smoke test với hai tài khoản trên hosted thuộc bước tiếp theo. |
 | NFR-06, NFR-07 · AC-23 | Đã ghi commit, migration và bằng chứng local. URL, kết quả kiểm tra hosted và ký duyệt phát hành đang chờ. |
 
-| Dữ liệu dashboard sau một lượt làm nóng | Lượt đo | Trung vị | Tối đa |
+| Dữ liệu dashboard sau một lượt làm nóng tại `6465488` | Lượt đo | Trung vị | Tối đa |
 |---|---:|---:|---:|
 | 3 môn, 45 bài | 7 | 449 ms | 486 ms |
 | 3 môn, 1.095 bài | 5 | 445 ms | 464 ms |

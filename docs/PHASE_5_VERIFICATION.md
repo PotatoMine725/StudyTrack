@@ -34,7 +34,7 @@ Next.js 16.5.3 production build, Node 24.14.1, npm 11.11.0, Edge 159.0.4402.78, 
 
 ## Chạy lại
 
-Dùng stack local theo README. Trong lượt kiểm tra trên Windows, đặt `STUDYTRACK_ISOLATED_STACK=1`, `STUDYTRACK_E2E_CHANNEL=msedge` và `TZ=America/New_York` cho Playwright. Dùng `npm run test:e2e -- responsive dashboard-performance` để chạy riêng các ca Phase 5 trên production build. Lượt mô phỏng lỗi chỉ chạy trên container kiểm thử riêng và khôi phục ngay sau phép thử.
+Dùng khối PowerShell trong mục [Stack kiểm thử riêng](../README.md#stack-kiểm-thử-riêng). Khối này đặt `STUDYTRACK_TEST_STACK` theo tên của stack vừa tạo và cấu hình Edge với `TZ=America/New_York`. Để chỉ chạy các ca E2E Phase 5 trên production build, thay dòng `npm run test:e2e` trong khối bằng `npm run test:e2e -- responsive dashboard-performance`. Nếu kiểm tra thủ công lỗi dịch vụ, dùng container `supabase_rest_$testProject` của lượt chạy và khôi phục ngay sau phép thử.
 
 | Lệnh | Kết quả |
 |---|---|
