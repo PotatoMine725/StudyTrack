@@ -14,7 +14,7 @@ Guests can see the landing and login. Signed-in students can see their private d
 | FR-04 | CRUD courses under owned semester: name, optional code, credits, instructor, description. Filter by selected semester. |
 | FR-05 | CRUD assignments under owned course: title, optional description/deadline, priority, status; mark completed and reopen; list filters course/status and deadline sorting. |
 | FR-06 | CRUD recurring class slots: assigned course, weekday, start/end, optional location. Calendar shows weekly class occurrences and dated assignments for selected semester. |
-| FR-07 | Dashboard shows counts and upcoming deadlines, derived completion, risk, workload per day. Same selected semester and same reference time. |
+| FR-07 | Dashboard shows counts, upcoming and overdue views with quick completion, derived completion, risk, daily workload and a preview of today's first three classes. Same selected semester and same reference time. |
 | FR-08 | Notes (deferred, D-08): CRUD plain text + case-insensitive search on title/content; required course, optional assignment within same course. |
 | FR-09 | Responsive navigation: dashboard, semesters, courses, assignments, calendar; notes/settings as applicable; loading, empty, validation and error states. |
 | FR-10 | Delete confirmation; block parent delete when dependent rows exist, explain steps to delete/unlink; do not perform silent destructive cascade. |

@@ -73,6 +73,7 @@ test("AC-19 • warm production dashboard, bounded lists and account switching",
 
     expect(await sample("demo", 45, 7)).toBeLessThan(3000);
     await expect(page.getByRole("region", { name: "Sắp đến hạn (12)" }).getByRole("link")).toHaveCount(5);
+    await page.getByRole("button", { name: "Quá hạn (12)" }).click();
     await expect(page.getByRole("region", { name: "Quá hạn (12)" }).getByRole("link", { name: /^Bài mẫu A/ })).toHaveCount(5);
 
     await db.from("assignments").insert(rows(1_050, "Bài tải A")).throwOnError();
@@ -80,6 +81,7 @@ test("AC-19 • warm production dashboard, bounded lists and account switching",
     const stats = page.getByRole("region", { name: "Tiến độ học kỳ" });
     await expect(stats.getByText("876", { exact: true })).toBeVisible();
     await expect(stats.getByText("219", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Quá hạn (292)" }).click();
     const overdue = page.getByRole("region", { name: "Quá hạn (292)" });
     await expect(overdue.getByRole("link", { name: /^Bài (mẫu|tải) A/ })).toHaveCount(5);
     await overdue.getByRole("link", { name: "Trang sau" }).click();

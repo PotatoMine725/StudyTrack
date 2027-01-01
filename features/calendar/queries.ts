@@ -7,6 +7,13 @@ import type { calendarWeek } from "./week";
 type Session = Awaited<ReturnType<typeof requireStudent>>;
 const batch = 200;
 
+export async function todayPreview({ supabase, user }: Session, semesterId: string, weekday: number) {
+  return supabase.from("class_schedules")
+    .select("id, start_time, end_time, location, courses!inner(name)")
+    .eq("owner_id", user.id).eq("courses.semester_id", semesterId).eq("day_of_week", weekday)
+    .order("start_time").order("id").limit(3);
+}
+
 export async function schedules({ supabase, user }: Session, semesterId: string) {
   const slots = [];
   for (let offset = 0; ; offset += batch) {
