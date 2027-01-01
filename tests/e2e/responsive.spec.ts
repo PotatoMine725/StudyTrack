@@ -126,15 +126,15 @@ for (const width of [360, 390, 1280]) {
       await expect(page.getByText("Chưa có học kỳ. Hãy tạo học kỳ đầu tiên.")).toBeVisible();
       const semester = "Học kỳ " + "A".repeat(90);
       await page.getByLabel("Tên học kỳ").fill(semester);
-      await page.getByLabel("Ngày bắt đầu").fill("2026-12-01");
-      await page.getByLabel("Ngày kết thúc").fill("2026-11-30");
+      await page.getByLabel("Ngày bắt đầu").fill("01/12/2026");
+      await page.getByLabel("Ngày kết thúc").fill("30/11/2026");
       await clickButton(page, "Tạo học kỳ");
       const error = page.getByRole("main").getByRole("alert");
       await expect(error).toHaveText("Ngày kết thúc phải bằng hoặc sau ngày bắt đầu.");
       await expect(error).toBeFocused();
       await expect(page.getByLabel("Tên học kỳ")).toHaveValue(semester);
       if (width === 360) expect(await textContrast(error)).toBeGreaterThanOrEqual(4.5);
-      await page.getByLabel("Ngày kết thúc").fill("2026-12-31");
+      await page.getByLabel("Ngày kết thúc").fill("31/12/2026");
       await clickButton(page, "Tạo học kỳ");
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(semester);
       await fits(page);
