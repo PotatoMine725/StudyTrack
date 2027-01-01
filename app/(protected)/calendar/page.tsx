@@ -25,7 +25,7 @@ type Slot = Awaited<ReturnType<typeof schedules>>[number];
 
 function SlotLink({ slot }: { slot: Slot }) {
   return (
-    <Link href={`/calendar/${slot.id}`} className="grid gap-1 rounded-md border-l-4 border-primary bg-indigo-50 p-2 text-sm hover:underline">
+    <Link href={`/calendar/${slot.id}`} className="grid gap-1 rounded-xl border-l-4 border-primary bg-violet-50 p-2 text-sm hover:underline">
       <span className="font-semibold tabular-nums text-primary">
         {formatScheduleTime(slot.start_time)}–{formatScheduleTime(slot.end_time)}
       </span>
@@ -62,11 +62,11 @@ export default async function Calendar({ searchParams }: { searchParams: Promise
           </h2>
           <nav aria-label="Chọn tuần" className="flex flex-wrap items-center gap-4 font-semibold text-primary">
             {isAcademicDate(week.previous) && <Link className="py-3 hover:underline" href={`/calendar?week=${week.previous}`}>Tuần trước</Link>}
-            <Link className="rounded-md border border-border bg-card px-3 py-2.5 hover:underline" href="/calendar">Tuần này</Link>
+            <Link className="rounded-xl border border-border bg-card px-3 py-2.5 hover:underline" href="/calendar">Tuần này</Link>
             {isAcademicDate(week.next) && <Link className="py-3 hover:underline" href={`/calendar?week=${week.next}`}>Tuần sau</Link>}
           </nav>
         </div>
-        <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border lg:grid-cols-7">
+        <div key={week.days[0]} className="week-grid grid gap-px overflow-hidden rounded-2xl border border-border bg-border lg:grid-cols-7">
           {week.days.map((date, index) => {
             const today = date === week.today;
             const classes = slots.filter(slot => occursOn(slot.day_of_week, date, index + 1, semester));
@@ -82,7 +82,7 @@ export default async function Calendar({ searchParams }: { searchParams: Promise
                   {classes.map(slot => <SlotLink key={slot.id} slot={slot} />)}
                   {due.map(task => (
                     <Link key={task.id} href={`/assignments/${task.id}`}
-                      className="grid gap-1 rounded-md border-l-4 border-teal-700 bg-teal-50 p-2 text-sm hover:underline">
+                      className="grid gap-1 rounded-xl border-l-4 border-teal-700 bg-teal-50 p-2 text-sm hover:underline">
                       <span className="font-semibold tabular-nums text-teal-900">Hạn {deadlineInput(task.deadline).slice(11, 16)}</span>
                       <strong>{task.title}</strong>
                       <span>{task.courses.name}</span>
@@ -100,7 +100,7 @@ export default async function Calendar({ searchParams }: { searchParams: Promise
         <p>Học kỳ này chưa có môn học. <Link className="font-semibold text-primary underline" href="/courses">Thêm môn học</Link> để tạo ca học.</p>
       ) : (
         <div className="grid items-start gap-6 lg:grid-cols-2">
-          <section aria-label="Ca học định kỳ" className="grid gap-3">
+          <section aria-label="Ca học định kỳ" className="panel grid gap-3">
             <h2 className="text-xl font-semibold">Ca học định kỳ</h2>
             <p className="text-muted-foreground">Từ {localDate(semester.start_date)} đến {localDate(semester.end_date)}. Chọn ca để sửa hoặc xóa.</p>
             {!slots.length && <p>Chưa có ca học trong học kỳ này.</p>}

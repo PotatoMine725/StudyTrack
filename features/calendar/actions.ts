@@ -25,6 +25,7 @@ export async function createSchedule(semesterId: string, _previous: ActionResult
   if (error?.code === "23503") return unavailable;
   if (error || !data) return saveFailed;
   revalidatePath("/calendar");
+  revalidatePath("/dashboard");
   redirect(`/calendar/${data.id}`);
 }
 
@@ -39,6 +40,7 @@ export async function updateSchedule(id: string, _previous: ActionResult | null,
   if (error) return saveFailed;
   if (!data) return unavailable;
   revalidatePath("/calendar");
+  revalidatePath("/dashboard");
   revalidatePath(`/calendar/${id}`);
   return saved;
 }
@@ -51,6 +53,7 @@ export async function deleteSchedule(id: string): Promise<ActionResult> {
   if (error) return { ok: false, message: "Không thể xóa ca học. Vui lòng thử lại." };
   if (!data) return unavailable;
   revalidatePath("/calendar");
+  revalidatePath("/dashboard");
   revalidatePath(`/calendar/${id}`);
   redirect("/calendar");
 }

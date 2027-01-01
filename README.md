@@ -32,6 +32,9 @@ Mở [Studio local](http://127.0.0.1:54423), vào **Authentication → Users →
 - Có thể lọc bài tập theo môn và trạng thái. Hạn nộp dùng giờ Việt Nam. Bài chưa có hạn xếp cuối danh sách. Mở lại bài đã hoàn thành đưa bài về **Cần làm**.
 - Trong **Lịch tuần** (`/calendar`), thêm ca theo môn, thứ, giờ và địa điểm tùy chọn. Chọn một ca để sửa giờ, thứ, địa điểm hoặc xóa. Ca lặp theo thứ trong khoảng ngày học kỳ. Danh sách **Ca học định kỳ** cho phép mở ca ngoài tuần đang xem. Lịch hiển thị cả bài có hạn nộp ngoài khoảng ngày học kỳ nếu hạn thuộc tuần đang xem.
 - **Tổng quan** (`/dashboard`) hiển thị số môn, số bài và tiến độ học kỳ hiện hành. Xem 5 bài sắp đến hạn gần nhất, duyệt các trang bài quá hạn và xem số bài chưa hoàn thành đến hạn mỗi ngày từ hôm nay đến 6 ngày sau, theo giờ Việt Nam.
+  - Chọn vòng tròn cạnh bài để hoàn thành, mở chi tiết bài để mở lại. Khi chỉ có bài quá hạn trong hai nhóm, trang mở sẵn nhóm đó. **Thêm bài tập** dẫn tới biểu mẫu hiện có.
+  - **Lịch hôm nay** hiển thị tối đa 3 ca đầu ngày của học kỳ hiện hành. Chọn **Xem tuần** để xem đầy đủ.
+  - Trên màn hình nhỏ, mở menu ở góc phải và nhấn Esc để đóng. Hiệu ứng chuyển trang, đổi nhóm và mở menu tuân theo tùy chọn giảm chuyển động của thiết bị.
 - Liên kết đầu trang **Đến nội dung chính** xuất hiện khi dùng Tab. Menu học tập đánh dấu trang đang mở. Trong xác nhận xóa, nhấn Escape để hủy và trở về nút xóa.
 
 API local dùng cổng `54421`, PostgreSQL dùng `54422`. Docker CLI có thể công bố các cổng này và Studio trên mọi giao diện mạng. Dùng stack với dữ liệu giả trên máy và mạng tin cậy. Dừng bằng `npx supabase stop --project-id studytrack` khi xong. Lệnh giữ volume local.

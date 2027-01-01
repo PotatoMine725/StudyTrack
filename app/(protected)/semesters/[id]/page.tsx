@@ -21,7 +21,7 @@ export default async function Semester({ params }: { params: Promise<{ id: strin
   if (!data) notFound();
 
   return (
-    <div className="grid max-w-2xl gap-5">
+    <div className="detail grid max-w-2xl gap-5">
       <Link className="justify-self-start text-primary underline" href="/semesters">Về danh sách học kỳ</Link>
       <h1 className="text-3xl font-bold tracking-tight">{data.name}</h1>
       {data.is_active ? (

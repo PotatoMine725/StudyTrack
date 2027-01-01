@@ -1,41 +1,35 @@
 import Link from "next/link";
-import { Card } from "@/components/ui/card";
+import { Icon } from "@/components/visuals";
+
+const features = [
+  ["semesters", "Học kỳ và môn học", "Sắp xếp các môn theo từng học kỳ."],
+  ["assignments", "Bài tập", "Theo dõi hạn nộp và đánh dấu bài đã xong."],
+  ["calendar", "Lịch tuần", "Xem các buổi học và hạn nộp trong tuần."],
+] as const;
 
 export default function Home() {
   return (
-    <div className="grid items-center gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] md:gap-14">
-      <div>
-        <h1 className="max-w-xl text-4xl leading-tight font-bold tracking-tight text-pretty sm:text-6xl">
+    <div className="grid gap-8">
+      <section className="campus">
+        <h1 className="text-4xl leading-tight font-bold tracking-tight text-pretty lg:text-5xl">
           Quản lý lịch học và hạn nộp
         </h1>
-        <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground">
-          StudyTrack giúp bạn theo dõi thời khóa biểu và tiến độ bài tập theo từng học kỳ.
+        <p className="my-5 text-lg text-slate-700">
+          Theo dõi thời khóa biểu và tiến độ bài tập theo từng học kỳ với StudyTrack.
         </p>
-        <Link
-          className="mt-7 inline-flex min-h-12 items-center rounded-lg bg-primary px-5 font-semibold text-primary-foreground hover:bg-primary/90"
-          href="/login"
-        >
-          Đăng nhập
+        <Link className="form-button inline-flex items-center gap-2" href="/login">
+          Đăng nhập <Icon name="right" />
         </Link>
+      </section>
+      <div className="grid gap-5 md:grid-cols-3">
+        {features.map(([icon, title, text], index) => (
+          <section key={icon} className="panel">
+            <span className={`tile tone-${index}`}><Icon name={icon} /></span>
+            <h2 className="mt-4 mb-1">{title}</h2>
+            <p className="text-muted-foreground">{text}</p>
+          </section>
+        ))}
       </div>
-
-      <Card className="border-t-4 border-t-primary px-5 sm:px-7">
-        <h2 className="text-xl font-semibold">Kế hoạch học tập</h2>
-        <dl className="divide-y divide-border">
-          <div className="pb-4">
-            <dt className="font-semibold">Học kỳ và môn học</dt>
-            <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">Sắp xếp môn học theo học kỳ.</dd>
-          </div>
-          <div className="py-4">
-            <dt className="font-semibold">Bài tập</dt>
-            <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">Xem hạn nộp và đánh dấu bài đã hoàn thành.</dd>
-          </div>
-          <div className="pt-4">
-            <dt className="font-semibold">Lịch tuần</dt>
-            <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">Xem buổi học và hạn nộp trong tuần.</dd>
-          </div>
-        </dl>
-      </Card>
     </div>
   );
 }

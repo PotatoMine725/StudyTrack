@@ -173,8 +173,10 @@ test("AC-10, AC-16 • progress, risk and workload refresh after completing and 
   await expect(dueDay).toContainText("1 bài tập");
   const upcoming = page.getByRole("region", { name: "Sắp đến hạn (1)" });
   await expect(upcoming.getByText("Rất gấp")).toBeVisible();
+  await page.getByRole("button", { name: "Quá hạn (1)" }).click();
   await expect(page.getByRole("region", { name: "Quá hạn (1)" }).getByRole("link")).toHaveText("Bài trễ");
   await expect(page.getByText("Bài ngoài học kỳ")).toHaveCount(0);
+  await page.getByRole("button", { name: "Sắp đến hạn (1)" }).click();
   await upcoming.getByRole("link", { name: "Bài sắp nộp" }).click();
   const taskUrl = page.url();
   await page.getByRole("button", { name: "Đánh dấu hoàn thành" }).click();
@@ -183,7 +185,7 @@ test("AC-10, AC-16 • progress, risk and workload refresh after completing and 
   await expect(progress).toHaveAttribute("value", "33");
   await expect(count("Bài đã hoàn thành")).toHaveText("1");
   await expect(dueDay).toContainText("0 bài tập");
-  await expect(page.getByRole("heading", { name: "Sắp đến hạn (0)" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Sắp đến hạn (0)" })).toBeVisible();
   await page.reload();
   await expect(progress).toHaveAttribute("value", "33");
   await page.goto(taskUrl);
@@ -192,7 +194,40 @@ test("AC-10, AC-16 • progress, risk and workload refresh after completing and 
   await page.getByRole("link", { name: "Tổng quan" }).click();
   await expect(progress).toHaveAttribute("value", "0");
   await expect(upcoming.getByRole("link")).toHaveText("Bài sắp nộp");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.getByRole("button", { name: "Quá hạn (1)" }).click();
+  const overdue = page.getByRole("region", { name: "Quá hạn (1)" });
+  await expect(overdue).toHaveCSS("animation-name", "none");
+  await overdue.getByRole("button", { name: "Hoàn thành Bài trễ" }).click();
+  await expect(progress).toHaveAttribute("value", "33");
+  await expect(page.getByText("Không có bài quá hạn.")).toBeVisible();
   await expect(dueDay).toContainText("1 bài tập");
   await page.goto(`/calendar?week=${calendarWeek(dueDate, now).days[0]}`);
   await expect(page.getByRole("region", { name: "Lịch trong tuần" }).getByText("Bài sắp nộp")).toBeVisible();
+});
+
+test("Dashboard shows today's first three classes in Vietnam and links to the assignment form", async ({ page }) => {
+  const db = await signIn(page);
+  const now = Date.now();
+  const { today, days } = calendarWeek(undefined, now);
+  const weekday = days.indexOf(today) + 1;
+  const { data: semester } = await db.rpc("create_semester", {
+    p_name: "Học kỳ 1 · 2026 – 2027", p_start_date: addDays(today, -30), p_end_date: addDays(today, 30),
+  }).throwOnError();
+  const { data: courses } = await db.from("courses").insert(
+    ["Lập trình web", "Cơ sở dữ liệu", "Toán rời rạc", "Thiết kế giao diện", "Tiếng Anh"]
+      .map(name => ({ name, owner_id: account.id, semester_id: semester })),
+  ).select("id").throwOnError();
+  await db.from("class_schedules").insert([14, 10, 16, 9, 8].map((hour, i) => ({
+    owner_id: account.id, course_id: courses[i].id, location: "Phòng " + (201 + i),
+    day_of_week: i === 4 ? weekday % 7 + 1 : weekday,
+    start_time: String(hour).padStart(2, "0") + ":00", end_time: (hour + 1) + ":00",
+  }))).throwOnError();
+  await page.reload();
+  const preview = page.getByRole("region", { name: "Lịch hôm nay" });
+  await expect(preview.locator("a[href^='/calendar/']")).toHaveCount(3);
+  await expect(preview).toContainText(/Phòng 204.*Phòng 202.*Phòng 201/);
+  await expect(preview).not.toContainText(/Phòng 203|Phòng 205/);
+  await page.getByRole("link", { name: "Thêm bài tập" }).click();
+  await expect(page.getByLabel("Tên bài tập")).toBeInViewport();
 });

@@ -1,3 +1,4 @@
+import { CourseTile } from "@/components/visuals";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
@@ -57,7 +58,7 @@ export default async function Assignments({ searchParams }: { searchParams: Prom
       ) : (
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]">
           <section className="grid min-w-0 gap-4" aria-label="Danh sách bài tập">
-            <form action="/assignments" className="grid items-end gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
+            <form action="/assignments" className="panel grid items-end gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
               <label className="grid min-w-0 gap-1.5 font-medium">
                 Lọc môn học
                 <select className="form-input" name="course" defaultValue={selectedCourse?.id ?? ""}>
@@ -81,12 +82,15 @@ export default async function Assignments({ searchParams }: { searchParams: Prom
               </p>
             )}
             {data.length > 0 && (
-              <ul className="grid gap-3">
+              <ul className="records grid gap-3">
                 {data.slice(0, pageSize).map((assignment) => (
-                  <li key={assignment.id} className="grid gap-1 rounded-xl border border-border bg-card p-4">
-                    <Link className="font-semibold text-primary underline-offset-4 hover:underline"
+                  <li key={assignment.id}>
+                    <CourseTile name={assignment.courses.name} />
+                    <Link className="block font-semibold text-primary underline-offset-4 hover:underline"
                       href={`/assignments/${assignment.id}`}>{assignment.title}</Link>
-                    <p className="text-sm text-muted-foreground">{assignment.courses.name} · {statusLabels[assignmentStatus.parse(assignment.status)]}</p>
+                    <p className="my-1 text-sm text-muted-foreground">
+                      {assignment.courses.name} · <span className={assignment.status === "COMPLETED" ? "text-teal-800" : "text-primary"}>{statusLabels[assignmentStatus.parse(assignment.status)]}</span>
+                    </p>
                     <p className="text-sm text-muted-foreground">
                       {assignment.deadline ? <>Hạn nộp: {deadlineInput(assignment.deadline).slice(0, 16).replace("T", " ")} (giờ Việt Nam)</> : "Chưa có hạn nộp"}
                       {" · "}Ưu tiên {priorityLabels[assignmentPriority.parse(assignment.priority)].toLowerCase()}
@@ -97,7 +101,7 @@ export default async function Assignments({ searchParams }: { searchParams: Prom
             )}
             <ListPagination page={page} more={data.length > pageSize} href={pageHref} />
           </section>
-          <Card className="min-w-0 px-4 sm:px-6">
+          <Card id="them-bai" tabIndex={-1} className="scroll-mt-6 min-w-0 px-4 sm:px-6">
             <h2 className="text-lg font-semibold">Thêm bài tập</h2>
             <AcademicForm action={createAssignment.bind(null, semester.id)} label="Tạo bài tập">
               <label className="grid min-w-0 gap-1.5 font-medium">

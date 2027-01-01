@@ -1,3 +1,4 @@
+import { Icon } from "@/components/visuals";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
@@ -36,13 +37,14 @@ export default async function Semesters({ searchParams }: { searchParams: Promis
             <p className="text-muted-foreground">{page === 1 ? "Chưa có học kỳ. Hãy tạo học kỳ đầu tiên." : "Trang này không có học kỳ."}</p>
           )}
           {semesters.data.length > 0 && (
-            <ul className="grid gap-3">
+            <ul className="records grid gap-3">
               {semesters.data.slice(0, pageSize).map((semester) => (
-                <li key={semester.id} className="rounded-xl border border-border bg-card p-4">
+                <li key={semester.id}>
+                  <span className="tile"><Icon name="semesters" /></span>
                   <Link className="block font-semibold text-primary underline-offset-4 hover:underline"
                     href={`/semesters/${semester.id}`}>{semester.name}</Link>
                   <p className="mt-1 text-sm text-muted-foreground">{semester.start_date} – {semester.end_date}</p>
-                  {semester.is_active && <p className="mt-1 text-sm font-semibold text-primary">Hiện hành</p>}
+                  {semester.is_active && <p className="mt-2 inline-flex rounded-full bg-violet-50 px-3 py-1 text-sm font-semibold text-primary">Hiện hành</p>}
                 </li>
               ))}
             </ul>

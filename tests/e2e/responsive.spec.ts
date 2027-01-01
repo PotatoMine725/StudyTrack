@@ -16,12 +16,20 @@ async function fits(page: Page) {
   expect(dimensions.outside, "Controls fit the current viewport").toEqual([]);
 }
 
+async function openMenu(page: Page) {
+  const toggle = page.getByRole("button", { name: "Mở menu" });
+  if (await toggle.isVisible()) await toggle.click();
+}
+
 async function go(page: Page, name: string, heading = name) {
   const nav = page.getByRole("navigation", { name: "Điều hướng học tập" });
   const link = nav.getByRole("link", { name, exact: true });
+  await openMenu(page);
   await link.click();
-  await expect(link).toHaveAttribute("aria-current", "page");
   await expect(page.getByRole("heading", { level: 1, name: heading, exact: true })).toBeVisible();
+  await openMenu(page);
+  await expect(link).toHaveAttribute("aria-current", "page");
+  await page.keyboard.press("Escape");
   await fits(page);
 }
 
@@ -98,13 +106,20 @@ for (const width of [360, 390, 1280]) {
       await expect(page.getByRole("heading", { level: 1 })).toHaveText("Xin chào, Sinh viên");
       await expect(page.getByRole("link", { name: "Tạo hoặc chọn học kỳ hiện hành" })).toBeVisible();
       await fits(page);
+      if (width < 768) {
+        const clearance = await page.locator(".campus").evaluate(hero =>
+          hero.getBoundingClientRect().bottom - hero.querySelector("dl")!.getBoundingClientRect().bottom);
+        expect(clearance).toBeGreaterThan(width * 0.32);
+      }
       if (width === 360) {
+        await openMenu(page);
         const nav = page.getByRole("navigation", { name: "Điều hướng học tập" });
         for (const item of ["Tổng quan", "Học kỳ"]) {
           const link = nav.getByRole("link", { name: item, exact: true });
           expect(await textContrast(link)).toBeGreaterThanOrEqual(4.5);
           expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
         }
+        await page.keyboard.press("Escape");
       }
 
       await go(page, "Học kỳ");
@@ -183,6 +198,7 @@ for (const width of [360, 390, 1280]) {
       await page.goto(semesterUrl);
       await confirmedDelete(page, "Xóa học kỳ", "Học kỳ");
       await expect(page.getByText("Chưa có học kỳ. Hãy tạo học kỳ đầu tiên.")).toBeVisible();
+      await openMenu(page);
       await clickButton(page, "Đăng xuất");
       await expect(page).toHaveURL(/\/login$/);
     } finally {

@@ -55,6 +55,7 @@ Out of scope: AI/ML, automatic study scheduling, estimated-hour optimization, no
 | D-12 | Owner duyệt Phase 4 trên `feat/calendar-dashboard` với CRUD lịch học, lịch tuần và dashboard. Kiểm thử AC-07–10, AC-16 và mở PR vào `develop`. |
 | D-13 | Owner duyệt merge PR #2 vào `develop` và triển khai Phase 5. Rà soát mobile, khả năng truy cập và hiệu năng dashboard theo AC-17 và AC-19, rồi mở PR vào `develop`. |
 | D-14 | Owner duyệt merge PR #3 vào `develop` và chạy kiểm thử local Phase 6 theo AC-20 từ `develop` đã cập nhật. Migration hosted, deploy và smoke test HTTPS chờ phê duyệt môi trường. |
+| D-16 | Owner duyệt mock StudyTrack cho toàn bộ giao diện và hiệu ứng chuyển trang, mở tab. Giữ nguyên nghiệp vụ. Dashboard dùng lại thao tác hoàn thành bài, hiển thị lịch hôm nay và liên kết đến lịch tuần. Không thay đổi schema hay cấu hình triển khai. |
 
 ### BASELINE — thiết kế sau review
 | ID | Decision | Rationale |

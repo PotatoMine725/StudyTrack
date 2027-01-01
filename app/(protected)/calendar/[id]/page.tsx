@@ -22,7 +22,7 @@ export default async function Schedule({ params }: { params: Promise<{ id: strin
   if (!data) notFound();
 
   return (
-    <div className="grid max-w-2xl gap-5">
+    <div className="detail grid max-w-2xl gap-5">
       <Link className="justify-self-start text-primary underline" href="/calendar">Về lịch tuần</Link>
       <h1 className="text-3xl font-bold tracking-tight">Sửa ca học</h1>
       <p className="text-muted-foreground">
