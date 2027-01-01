@@ -52,6 +52,8 @@ Các ca Phase 3 kiểm tra AC-04–06, AC-11 và AC-15. Phase 4 thêm AC-07–10
 
 Phase 5 bổ sung AC-17 trong `tests/e2e/responsive.spec.ts` và AC-19 trong `tests/e2e/dashboard-performance.spec.ts`. Môi trường, kết quả và phạm vi rà soát nằm trong [Báo cáo Phase 5](docs/PHASE_5_VERIFICATION.md).
 
+Phase 6 đã xác minh AC-20 trên checkout sạch và Supabase local. Xem kết quả và điều kiện phát hành trong [Báo cáo kiểm thử local Phase 6](docs/PHASE_6_LOCAL_VERIFICATION.md).
+
 `npx supabase start` áp dụng migration khi tạo stack lần đầu. Dùng `npx supabase db push` để áp dụng migration mới lên stack local đã có. `npx supabase db reset --no-seed` xóa dữ liệu và dựng lại **chỉ trên stack local dùng riêng cho kiểm thử**. Chi tiết migration và sinh type nằm trong [DATABASE.md](docs/DATABASE.md).
 
 ### Stack kiểm thử riêng
