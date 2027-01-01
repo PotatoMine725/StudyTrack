@@ -25,7 +25,7 @@ export default async function Assignment({ params }: { params: Promise<{ id: str
   const completed = status === "COMPLETED";
 
   return (
-    <div className="grid max-w-2xl gap-5">
+    <div className="detail grid max-w-2xl gap-5">
       <Link className="justify-self-start text-primary underline" href="/assignments">Về danh sách bài tập</Link>
       <h1 className="text-3xl font-bold tracking-tight">{data.title}</h1>
       <p className="text-muted-foreground">

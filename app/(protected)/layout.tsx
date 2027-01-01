@@ -9,7 +9,9 @@ export default async function StudentLayout({ children }: { children: ReactNode 
   return (
     <>
       <StudentNavigation />
-      {children}
+      <main id="noi-dung" tabIndex={-1} className="workspace">
+        {children}
+      </main>
     </>
   );
 }

@@ -22,7 +22,7 @@ export default async function Course({ params }: { params: Promise<{ id: string 
   if (!data) notFound();
 
   return (
-    <div className="grid max-w-2xl gap-5">
+    <div className="detail grid max-w-2xl gap-5">
       <Link className="justify-self-start text-primary underline" href="/courses">Về danh sách môn học</Link>
       <h1 className="text-3xl font-bold tracking-tight">{data.name}</h1>
       <p className="text-muted-foreground">Học kỳ:{" "}

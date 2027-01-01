@@ -1,3 +1,4 @@
+import { CourseTile } from "@/components/visuals";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
@@ -36,9 +37,10 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
             <p className="text-muted-foreground">{page === 1 ? "Học kỳ này chưa có môn học." : "Trang này không có môn học."}</p>
           )}
           {data.length > 0 && (
-            <ul className="grid gap-3">
+            <ul className="records grid gap-3">
               {data.slice(0, pageSize).map((course) => (
-                <li key={course.id} className="rounded-xl border border-border bg-card p-4">
+                <li key={course.id}>
+                  <CourseTile name={course.name} />
                   <Link className="block font-semibold text-primary underline-offset-4 hover:underline"
                     href={`/courses/${course.id}`}>{course.name}</Link>
                   <div className="mt-1 flex flex-wrap gap-x-3 text-sm text-muted-foreground">
