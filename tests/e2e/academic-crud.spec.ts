@@ -29,8 +29,8 @@ async function newStudent(page: Page) {
 
 async function fillSemester(page: Page, name: string) {
   await page.getByLabel("Tên học kỳ").fill(name);
-  await page.getByLabel("Ngày bắt đầu").fill("2026-09-01");
-  await page.getByLabel("Ngày kết thúc").fill("2026-12-31");
+  await page.getByLabel("Ngày bắt đầu").fill("01/09/2026");
+  await page.getByLabel("Ngày kết thúc").fill("31/12/2026");
 }
 
 async function createSemester(page: Page, name: string) {
@@ -70,11 +70,11 @@ test("AC-04 and AC-05: semesters activate explicitly, courses stay scoped, and e
   await page.getByRole("link", { name: "Học kỳ", exact: true }).click();
   await expect(page.getByText("Chưa có học kỳ. Hãy tạo học kỳ đầu tiên.")).toBeVisible();
   await fillSemester(page, "Học kỳ A");
-  await page.getByLabel("Ngày kết thúc").fill("2026-08-31");
+  await page.getByLabel("Ngày kết thúc").fill("31/08/2026");
   await page.getByRole("button", { name: "Tạo học kỳ" }).click();
   await expect(page.getByRole("main").getByRole("alert")).toHaveText("Ngày kết thúc phải bằng hoặc sau ngày bắt đầu.");
   await expect(page.getByLabel("Tên học kỳ")).toHaveValue("Học kỳ A");
-  await page.getByLabel("Ngày kết thúc").fill("2026-12-31");
+  await page.getByLabel("Ngày kết thúc").fill("31/12/2026");
   await page.getByRole("button", { name: "Tạo học kỳ" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Học kỳ A");
   await expect(page.getByRole("link", { name: "Xem môn học" })).toBeVisible();
@@ -290,4 +290,32 @@ test("editing an assignment preserves an existing deadline in a repeated local h
   const persisted = await client.from("assignments").select("deadline").eq("id", id).single();
   expect(persisted.error).toBeNull();
   expect(Date.parse(persisted.data!.deadline)).toBe(Date.parse(original));
+});
+
+test("AC-04: semester dates keep day/month order across typing, calendar and reload", async ({ page }) => {
+  await newStudent(page);
+  await page.goto("/semesters");
+  await page.getByLabel("Tên học kỳ").fill("Học kỳ định dạng ngày");
+  const start = page.getByLabel("Ngày bắt đầu", { exact: true });
+  const end = page.getByLabel("Ngày kết thúc", { exact: true });
+  await expect(start).toHaveAttribute("placeholder", "dd/mm/yyyy");
+  await expect(end).toHaveAttribute("placeholder", "dd/mm/yyyy");
+  await start.fill("04/01/2027");
+  await end.fill("06/05/2027");
+  await expect(page.locator('[name="start_date"]')).toHaveValue("2027-01-04");
+  await expect(page.locator('[name="end_date"]')).toHaveValue("2027-05-06");
+  await page.getByRole("button", { name: "Tạo học kỳ" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Học kỳ định dạng ngày");
+  await expect(start).toHaveValue("04/01/2027");
+  await expect(end).toHaveValue("06/05/2027");
+  await page.locator('[name="end_date"]').fill("2027-06-01");
+  await expect(end).toHaveValue("01/06/2027");
+  await page.getByRole("button", { name: "Lưu học kỳ" }).click();
+  await expect(page.getByRole("status")).toHaveText("Đã lưu thay đổi.");
+  await page.reload();
+  await expect(end).toHaveValue("01/06/2027");
+  await expect(start).toHaveValue("04/01/2027");
+  await start.fill("31/02/2027");
+  await page.getByRole("button", { name: "Lưu học kỳ" }).click();
+  await expect(page.getByRole("main").getByRole("alert")).toBeVisible();
 });

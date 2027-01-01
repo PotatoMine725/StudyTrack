@@ -1,3 +1,4 @@
+import { displaySemesterDate } from "@/features/semesters/date-format";
 import { Icon } from "@/components/visuals";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -43,7 +44,7 @@ export default async function Semesters({ searchParams }: { searchParams: Promis
                   <span className="tile"><Icon name="semesters" /></span>
                   <Link className="block font-semibold text-primary underline-offset-4 hover:underline"
                     href={`/semesters/${semester.id}`}>{semester.name}</Link>
-                  <p className="mt-1 text-sm text-muted-foreground">{semester.start_date} – {semester.end_date}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{displaySemesterDate(semester.start_date)} – {displaySemesterDate(semester.end_date)}</p>
                   {semester.is_active && <p className="mt-2 inline-flex rounded-full bg-violet-50 px-3 py-1 text-sm font-semibold text-primary">Hiện hành</p>}
                 </li>
               ))}

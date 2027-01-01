@@ -27,7 +27,7 @@ npm run dev
 
 Mở [Studio local](http://127.0.0.1:54423), vào **Authentication → Users → Add user → Create new user** và tạo tài khoản demo với email giả, mật khẩu tối thiểu 12 ký tự và bật tự xác nhận email. Tại [StudyTrack](http://127.0.0.1:3000/login), đăng nhập để mở `/dashboard`. Sửa tên hiển thị ở `/settings`.
 
-- Tạo học kỳ tại `/semesters`. Học kỳ đầu tiên tự được chọn. Mở một học kỳ khác để chọn làm học kỳ hiện hành.
+- Tạo học kỳ tại `/semesters`. Nhập cả hai ngày theo `dd/mm/yyyy` hoặc chọn trên lịch. Ví dụ `04/01/2027` là ngày 4 tháng 1 năm 2027. Học kỳ đầu tiên tự được chọn. Mở một học kỳ khác để chọn làm học kỳ hiện hành.
 - `/courses` và `/assignments` hiển thị dữ liệu của học kỳ hiện hành. Mở từng mục để sửa hoặc xóa. Muốn xóa học kỳ hoặc môn học, hãy xóa các mục phụ thuộc trước.
 - Có thể lọc bài tập theo môn và trạng thái. Hạn nộp dùng giờ Việt Nam. Bài chưa có hạn xếp cuối danh sách. Mở lại bài đã hoàn thành đưa bài về **Cần làm**.
 - Trong **Lịch tuần** (`/calendar`), thêm ca theo môn, thứ, giờ và địa điểm tùy chọn. Chọn một ca để sửa giờ, thứ, địa điểm hoặc xóa. Ca lặp theo thứ trong khoảng ngày học kỳ. Danh sách **Ca học định kỳ** cho phép mở ca ngoài tuần đang xem. Lịch hiển thị cả bài có hạn nộp ngoài khoảng ngày học kỳ nếu hạn thuộc tuần đang xem.
