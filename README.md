@@ -6,7 +6,7 @@ StudyTrack là ứng dụng web quản lý hoạt động học tập cá nhân 
 
 ## Quyết định phát hành đầu
 
-Giao diện tiếng Việt. Đăng nhập email/password dành cho tài khoản demo tạo trước. Hoãn Notes và khôi phục mật khẩu. Quyết định và phạm vi được duyệt nằm trong SDD D-06–D-13.
+Giao diện tiếng Việt. Đăng nhập email/password dành cho tài khoản demo tạo trước. Hoãn Notes và khôi phục mật khẩu. Quyết định và phạm vi được duyệt nằm trong SDD D-06–D-14.
 
 ## Chạy local
 
@@ -54,23 +54,25 @@ Phase 5 bổ sung AC-17 trong `tests/e2e/responsive.spec.ts` và AC-19 trong `te
 
 `npx supabase start` áp dụng migration khi tạo stack lần đầu. Dùng `npx supabase db push` để áp dụng migration mới lên stack local đã có. `npx supabase db reset --no-seed` xóa dữ liệu và dựng lại **chỉ trên stack local dùng riêng cho kiểm thử**. Chi tiết migration và sinh type nằm trong [DATABASE.md](docs/DATABASE.md).
 
-### Cổng kiểm thử dự phòng trên Windows
+### Stack kiểm thử riêng
 
-Nếu Windows giữ các cổng `54420–54423`, có thể dùng stack kiểm thử riêng trên `45420–45423`. Lệnh dưới đây áp dụng cho lần tạo stack, với Docker đang chạy và các cổng dự phòng còn trống. Stack chứa fixture giả và nằm trong thư mục Git bỏ qua.
+Để kiểm tra migration trên database trống, hoặc khi Windows giữ các cổng `54420–54423`, dùng stack riêng trên `45420–45423`. Lệnh dưới đây áp dụng khi tạo stack lần đầu, với Docker đang chạy và các cổng dự phòng còn trống. Chọn tên mới trong `STUDYTRACK_TEST_STACK` để tạo volume riêng. Stack chỉ chứa fixture giả và cấu hình nằm trong thư mục Git bỏ qua.
 
 ```powershell
-$testWorkdir = '.npm-cache/phase4-local'
+$env:STUDYTRACK_TEST_STACK = 'phase6'
+$testProject = "studytrack-$env:STUDYTRACK_TEST_STACK"
+$testWorkdir = ".npm-cache/${env:STUDYTRACK_TEST_STACK}-local"
 New-Item -ItemType Directory -Path "$testWorkdir/supabase" -Force | Out-Null
 Copy-Item -Recurse -LiteralPath supabase/migrations -Destination "$testWorkdir/supabase"
-(Get-Content -Raw supabase/config.jsonc).Replace('"studytrack"', '"studytrack-phase4"').Replace('5442', '4542') |
+(Get-Content -Raw supabase/config.jsonc).Replace('"studytrack"', ('"' + $testProject + '"')).Replace('5442', '4542') |
   Set-Content -Encoding ascii "$testWorkdir/supabase/config.jsonc"
 $null = npx supabase start --workdir $testWorkdir --output json
-$env:STUDYTRACK_ISOLATED_STACK = '1'
 $env:STUDYTRACK_E2E_CHANNEL = 'msedge'
 $env:TZ = 'America/New_York'
 npm run test:integration
 npm run test:e2e
-npx supabase stop --workdir $testWorkdir --project-id studytrack-phase4
+npx supabase stop --workdir $testWorkdir --project-id $testProject
+Remove-Item Env:STUDYTRACK_TEST_STACK
 ```
 
 ## Bản đồ tài liệu
